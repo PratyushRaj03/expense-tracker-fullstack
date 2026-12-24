@@ -1,0 +1,12 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Build & runtime artifacts
+node_modules/
+dist/
+.firebase/
+.vercel/
+*.log
+*.zip
