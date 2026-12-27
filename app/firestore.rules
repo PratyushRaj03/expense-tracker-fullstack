@@ -30,7 +30,7 @@ service cloud.firestore {
 
     // Validate date format YYYY-MM-DD
     function isValidDate(dateStr) {
-      return dateStr is string && dateStr.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+      return dateStr is string && dateStr.matches('^([1-9][0-9]{3}-((0[1-9]|1[012])-(0[1-9]|1[0-9]|2[0-8])|(0[13-9]|1[012])-(29|30)|(01|03|05|07|08|10|12)-31)|([1-9][0-9](0[48]|[2468][048]|[13579][26])|([2468][048]|[13579][26])00)-02-29)$');
     }
 
     // Validate positive monetary amount within realistic financial bounds
@@ -67,7 +67,7 @@ service cloud.firestore {
 
       // Users can update their own profile with immutable core identifiers
       allow update: if isOwner(userId)
-                    // Core identity must be immutable
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','preferredCurrency','monthlyBudget','totalExpenses','updatedAt'])
                     && request.resource.data.email == resource.data.email
                     && request.resource.data.createdAt == resource.data.createdAt
                     && (!('name' in request.resource.data) || (request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 100))
@@ -78,44 +78,47 @@ service cloud.firestore {
       // Deny direct user document deletion via client SDK
       allow delete: if false;
 
-      // ===== FINANCIAL TRANSACTIONS (EXPENSES) ISOLATION & VALIDATION =====
-      match /expenses/{expenseId} {
-        // Strict read access: only the owner can read their expenses
-        allow read: if isOwner(userId);
-
-        // Strict create access: only owner can add an expense with strict field validation
-        allow create: if isOwner(userId)
-                      && request.resource.data.keys().hasAll(['amount', 'category', 'description', 'date', 'userId'])
-                      && request.resource.data.keys().hasOnly(['amount', 'category', 'description', 'date', 'userId', 'createdAt', 'updatedAt'])
-                      && request.resource.data.userId == userId
-                      && isValidAmount(request.resource.data.amount)
-                      && isValidCategory(request.resource.data.category)
-                      && request.resource.data.description is string
-                      && request.resource.data.description.size() >= 1
-                      && request.resource.data.description.size() <= 500
-                      && isValidDate(request.resource.data.date)
-                      && (!('createdAt' in request.resource.data) || isValidTimestampString(request.resource.data.createdAt));
-
-        // Strict update access: only owner can modify, core metadata is immutable
-        allow update: if isOwner(userId)
-                      && request.resource.data.userId == resource.data.userId
-                      && (!('createdAt' in resource.data) || request.resource.data.createdAt == resource.data.createdAt)
-                      && isValidAmount(request.resource.data.amount)
-                      && isValidCategory(request.resource.data.category)
-                      && request.resource.data.description is string
-                      && request.resource.data.description.size() >= 1
-                      && request.resource.data.description.size() <= 500
-                      && isValidDate(request.resource.data.date)
-                      && (!('updatedAt' in request.resource.data) || isValidTimestampString(request.resource.data.updatedAt));
-
-        // Strict delete access: only owner can delete their expense
-        allow delete: if isOwner(userId);
+      function validMoney(d) {
+        return d.units is int && d.units > 0 && d.units <= 1000000000
+          && isValidCurrency(d.currency) && d.rate is number && d.rate > 0 && d.rate <= 1000000
+          && (d.currency != 'USD' || d.rate == 1)
+          && d.quotedAt is string && d.quotedAt.size() > 0 && d.quotedAt.size() <= 64
+          && isValidAmount(d.amount)
+          && math.abs(d.amount * d.rate * (d.currency == 'JPY' ? 1 : 100) - d.units) < 0.00001;
       }
-    }
-
-    // ===== DEFAULT DENY ALL OTHER COLLECTIONS & ACCESS =====
-    match /{document=**} {
-      allow read, write: if false;
+      function entry(d) {
+        return d.userId == userId && isValidCategory(d.category)
+          && d.description is string && d.description.size() >= 1 && d.description.size() <= 500
+          && isValidDate(d.date) && isValidAmount(d.amount)
+          && (!('createdAt' in d) || isValidTimestampString(d.createdAt))
+          && (!('updatedAt' in d) || isValidTimestampString(d.updatedAt));
+      }
+      match /expenses/{expenseId} {
+        function valid(d) {
+          return entry(d) && d.keys().hasOnly(['amount','category','description','date','userId','createdAt','updatedAt','units','currency','rate','quotedAt','correction'])
+          && (!d.keys().hasAny(['units','currency','rate','quotedAt']) || validMoney(d))
+          && (!('correction' in d) || (d.correction.keys().hasOnly(['amount','units','currency','rate','quotedAt']) && validMoney(d.correction)));
+        }
+        allow read, delete: if isOwner(userId);
+        allow create: if isOwner(userId) && valid(request.resource.data);
+        allow update: if isOwner(userId) && valid(request.resource.data)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['category','description','date','updatedAt','correction']);
+      }
+      match /budgets/{category} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && (isValidCategory(category) || category == 'Overall')
+          && request.resource.data.keys().hasOnly(['amount','units','currency','rate','quotedAt'])
+          && validMoney(request.resource.data);
+      }
+      match /schedules/{id} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && entry(request.resource.data)
+          && request.resource.data.keys().hasOnly(['amount','category','description','date','userId','units','currency','rate','quotedAt','frequency','anchor'])
+          && validMoney(request.resource.data)
+          && request.resource.data.frequency in ['weekly','monthly']
+          && request.resource.data.anchor is int && request.resource.data.anchor >= 1 && request.resource.data.anchor <= 31;
+      }
     }
   }
 }
+
