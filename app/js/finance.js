@@ -22,6 +22,28 @@ export function date(s) {
     throw Error("Invalid calendar date.");
   return s;
 }
+export function monthEnd(s) {
+  const [y, m] = date(s).split("-").map(Number);
+  return s.slice(0, 8) + new Date(Date.UTC(y, m, 0)).getUTCDate();
+}
+// Import snapshots without writing back or inferring a lost original currency.
+export function readLedger(records) {
+  const valid = [],
+    invalid = [];
+  for (const r of records) {
+    try {
+      date(r.date);
+    } catch {
+      invalid.push(r);
+      continue;
+    }
+    valid.push(r);
+  }
+  valid.sort(
+    (a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id),
+  );
+  return { valid, invalid };
+}
 export function shift(s, days) {
   const [y, m, d] = date(s).split("-").map(Number);
   return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
@@ -112,10 +134,13 @@ export function summary(
     months = {},
     lines = [];
   let total = 0;
-  if (from && to && date(from) > date(to))
-    throw Error("Start date must come first.");
+  if (from) date(from);
+  if (to) date(to);
+  if (from && to && from > to) throw Error("Start date must come first.");
   for (const raw of rows) {
-    const r = raw.correction ? { ...raw, ...raw.correction } : raw;
+    const r = raw.correction
+      ? { ...raw, ...raw.correction, initial: raw }
+      : raw;
     const day = date(r.date);
     if (
       day < from ||
@@ -133,6 +158,11 @@ export function summary(
   }
   return { total, groups, months, lines, c, quote };
 }
+function originalLabel(r) {
+  return r.units
+    ? decimal(r.units, r.currency) + " " + r.currency
+    : "Unknown (legacy USD " + r.amount + ")";
+}
 export function report({ lines, c, total, quote }) {
   return [
     [
@@ -148,10 +178,10 @@ export function report({ lines, c, total, quote }) {
       r.date,
       r.description,
       r.category,
-      r.units
-        ? decimal(r.units, r.currency) + " " + r.currency
-        : "Unknown (legacy USD " + r.amount + ")",
-      r.units ? r.rate + " · " + r.quotedAt : "USD only",
+      originalLabel(r.initial || r) +
+        (r.initial ? " / corrected to " + originalLabel(r) : ""),
+      (r.initial ? "Correction · " : "") +
+        (r.units ? r.rate + " · " + r.quotedAt : "USD only"),
       r.currency === c
         ? "Original"
         : c === "USD"

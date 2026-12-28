@@ -144,8 +144,26 @@ tr:last-child {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+@media screen {
+  #printout {
+    display: none;
+  }
+}
 @media print {
-  body:has(.report[open]) > :not(dialog),
+  #printout {
+    padding: 0;
+    color: #111;
+    background: white;
+    border: none;
+  }
+  #printout p {
+    color: #111;
+  }
+  body:has(#printout) {
+    width: 100%;
+    background: white;
+  }
+  body:has(#printout) > :not(#printout),
   dialog button {
     display: none !important;
   }

@@ -61,15 +61,17 @@ dialog.oncancel = (e) => {
   if (busy) e.preventDefault();
 };
 async function act(fn, message = "Saved") {
-  if (busy) return;
+  if (busy) return notify("Finishing the previous change. Please retry.");
   busy = true;
+  $("workspace").inert = true;
   const controls = [...dialog.querySelectorAll("button")];
   controls.forEach((b) => (b.disabled = true));
   try {
     const undo = await fn();
+    await load();
+    $("workspace").inert = false;
     dialog.close();
     notify(message, typeof undo === "function" ? undo : null);
-    await load();
   } catch (e) {
     const msg = e.code
       ? "Could not save. Check your connection and permissions."
@@ -78,6 +80,7 @@ async function act(fn, message = "Saved") {
     else notify(msg);
   } finally {
     busy = false;
+    $("workspace").inert = false;
     controls.forEach((b) => (b.disabled = false));
   }
 }
@@ -125,9 +128,20 @@ async function load() {
     currency = quote.rates[profile.preferredCurrency]
       ? profile.preferredCurrency
       : "USD";
-    rows = ledger.sort(
-      (a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id),
-    );
+    const { valid, invalid } = F.readLedger(ledger);
+    rows = valid;
+    const panel = $("repair");
+    panel.hidden = !invalid.length;
+    panel.textContent =
+      invalid.length +
+      " entries with invalid dates are excluded from totals. Correct them before exporting. ";
+    for (const record of invalid) {
+      const button = document.createElement("button");
+      button.textContent =
+        "Fix " + record.description + " (" + record.date + ")";
+      button.onclick = () => entry(record);
+      panel.append(button);
+    }
     limits = budgets;
     if (profile.monthlyBudget && !budgets.some((b) => b.id === "Overall"))
       limits.push({
@@ -153,7 +167,7 @@ async function load() {
   }
 }
 function bars(id, data, interactive) {
-  const max = Math.max(1, ...Object.values(data));
+  const max = Object.values(data).reduce((max, n) => Math.max(max, n), 1);
   $(id).innerHTML =
     Object.entries(data)
       .map(([k, n]) => {
@@ -198,9 +212,14 @@ function draw() {
   const month = day.slice(0, 7),
     s = F.summary(rows, currency, quote, {
       from: month + "-01",
-      to: monthEnd(day),
+      to: F.monthEnd(day),
     });
-  $("period").textContent = month + " / " + currency;
+  $("period").textContent =
+    new Intl.DateTimeFormat("en", { month: "long", year: "numeric" }).format(
+      new Date(),
+    ) +
+    " / " +
+    currency;
   $("spent").textContent = format(s.total);
   $("basis").textContent =
     (quote.asOf
@@ -216,7 +235,7 @@ function draw() {
   link.href = "https://www.exchangerate-api.com";
   link.textContent = "ExchangeRate-API";
   $("basis").append(link);
-  $("start").hidden = !!rows.length;
+  $("start").hidden = !!rows.length || !$("repair").hidden;
   bars("breakdown", s.groups, true);
   $("remaining").textContent = "No overall limit set.";
   const warnings = [];
@@ -281,19 +300,15 @@ function period(key) {
       { today: day, week: F.shift(day, -6), month: day.slice(0, 8) + "01" }[
         key
       ] || "";
-    $("to").value = key === "month" ? monthEnd(day) : key === "all" ? "" : day;
+    $("to").value =
+      key === "month" ? F.monthEnd(day) : key === "all" ? "" : day;
   }
   document
     .querySelectorAll("[data-range]")
     .forEach((b) => b.setAttribute("aria-pressed", b.dataset.range === key));
   filter();
 }
-function monthEnd(s) {
-  return (
-    s.slice(0, 8) +
-    new Date(Date.UTC(+s.slice(0, 4), +s.slice(5, 7), 0)).getUTCDate()
-  );
-}
+
 function filters() {
   return Object.fromEntries(
     ["category", "from", "to", "search"].map((id) => [id, $(id).value]),
@@ -304,12 +319,16 @@ function filter() {
   try {
     result = F.summary(rows, currency, quote, filters());
     $("count").textContent =
-      result.lines.length + " entries · " + format(result.total);
+      result.lines.length +
+      " entries · " +
+      Object.keys(result.groups).length +
+      " categories · " +
+      format(result.total);
   } catch (e) {
     result = null;
     $("count").textContent = e.message;
   }
-  $("preview").disabled = !result?.lines.length;
+  $("preview").disabled = !result?.lines.length || !$("repair").hidden;
   bars("groups", result?.groups || {}, true);
   bars("months", result?.months || {}, false);
   render();
@@ -378,7 +397,7 @@ function entry(r = {}, repeat = false) {
       "</select></label><label>" +
       (repeat ? "Next date" : "Date") +
       '<input type="date" required name="date" value="' +
-      (r.date || day) +
+      esc(r.date || day) +
       '"></label>' +
       (repeat ? schedule : "") +
       (r.id
@@ -386,11 +405,11 @@ function entry(r = {}, repeat = false) {
           (repeat
             ? "Changes apply to future postings."
             : "Initial amount · " +
-              esc(original(rows.find((x) => x.id === r.id))) +
+              esc(original(r.initial || r)) +
               ". Changing the amount or currency records a correction.") +
           "</p>"
         : "") +
-      (r.id && !repeat
+      (r.id && !repeat && rows.some((row) => row.id === r.id)
         ? '<button type="button" class="plain" id="delete">Delete expense</button>'
         : ""),
     async (v) => {
@@ -428,10 +447,7 @@ function entry(r = {}, repeat = false) {
   if (repeat) fields.frequency.value = r.frequency || "monthly";
   if ($("delete"))
     $("delete").onclick = () =>
-      remove(
-        kind,
-        rows.find((x) => x.id === r.id),
-      );
+      remove(kind, rows.find((x) => x.id === r.id) || r);
 }
 function remove(kind, { id, ...data }) {
   if (
@@ -493,7 +509,9 @@ function review(t) {
       original(t) +
       " each · " +
       list.length +
-      " due in this batch</p><p>" +
+      " due in this batch · " +
+      format(t.units * list.length, t.currency) +
+      " before duplicate checks</p><p>" +
       list.join(" · ") +
       "</p><p>Next date " +
       cursor +
@@ -572,6 +590,21 @@ $("preview").onclick = () => {
   };
   $("pdf").onclick = () => window.print();
 };
+// Print in normal document flow. Browser top-layer dialogs can clip long tables.
+window.addEventListener("beforeprint", () => {
+  if (!dialog.open || !dialog.classList.contains("report")) return;
+  $("printout")?.remove();
+  const printout = document.createElement("section");
+  printout.id = "printout";
+  printout.append(
+    $("title").cloneNode(true),
+    $("content").querySelector("p").cloneNode(true),
+    $("content").querySelector("table").cloneNode(true),
+  );
+  printout.firstChild.removeAttribute("id");
+  document.body.append(printout);
+});
+window.addEventListener("afterprint", () => $("printout")?.remove());
 function theme(value) {
   document.documentElement.classList.toggle(
     "dark",
@@ -581,6 +614,7 @@ function theme(value) {
 }
 theme(localStorage.getItem("appearance") || "system");
 $("settings").onclick = () => {
+  if (!profile) return notify("Wait for the ledger to load.");
   modal(
     "Settings",
     '<label>Reporting currency<select name="currency">' +

@@ -3,8 +3,11 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "test": "node --test tests/finance.test.js && npm run test:security",
+    "test:browser": "node tests/browser.js",
+    "test:emulators": "firebase emulators:exec --project demo-expense-tracker-security --only auth,hosting,firestore \"node tests/security-rules.test.js && node tests/browser.js\"",
     "test:security": "node tests/security-utils.test.js",
-    "test:rules": "firebase emulators:exec --only firestore \"node tests/security-rules.test.js\""
+    "test:rules": "firebase emulators:exec --project demo-expense-tracker-security --only firestore \"node tests/security-rules.test.js\""
   },
   "dependencies": {
     "firebase": "^12.9.0"

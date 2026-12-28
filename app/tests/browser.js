@@ -12,7 +12,7 @@ const $ = (s) => p.locator(s),
   click = (s) => $(s).click(),
   fill = (n, v) => $('[name="' + n + '"]').fill(v);
 const submit = () => click("form:visible button:not([type])");
-p.on("pageerror", (e) => console.log("page error", e.message));
+p.on("pageerror", (e) => issues.push(e.message));
 p.on("console", (m) => {
   if (m.type() === "error") console.log(m.text().slice(0, 180));
 });
@@ -68,7 +68,7 @@ mkdirSync("../docs/screens", { recursive: true });
 async function audit(name, photo = false) {
   console.log(name);
   await p.evaluate(() =>
-    Promise.all(document.getAnimations().map((a) => a.finished)),
+    Promise.allSettled(document.getAnimations().map((a) => a.finished)),
   );
   await p.evaluate(readFileSync("node_modules/axe-core/axe.min.js", "utf8"));
   const errors = await p.evaluate(async () =>
@@ -119,6 +119,7 @@ try {
   await fill("email", email);
   await fill("password", password);
   await fill("confirmation", password);
+  await $("[name=terms]").check();
   await submit();
   await $("#add").waitFor({ timeout: 20000 });
   await audit("empty", true);
@@ -168,6 +169,7 @@ try {
   assert.equal(await $(".line").count(), 2);
   await click("[data-range=month]");
   await click("#preview");
+  assert.match(await $("#spent").innerText(), /12\.00/);
   await audit("report");
   assert.match(await $("table").innerText(), /12\.00/);
   const download = p.waitForEvent("download");
@@ -190,6 +192,10 @@ try {
   await pdf.cleanup();
   await p.emulateMedia({ media: "screen" });
   await p.keyboard.press("Escape");
+  await click("[data-template]");
+  await fill("description", "Next train");
+  await save();
+  await $("#templates").getByText("Next train").waitFor();
   await click("[data-stop]");
   await $("[data-stop]").waitFor({ state: "hidden" });
   await $("#search").fill("Train");
@@ -199,12 +205,36 @@ try {
   await click("#notice button");
   await $(".line").waitFor();
   await click("#filters button");
+  await click("[data-limit]");
+  await fill("value", "10");
+  await save();
+  await $("#warnings")
+    .getByText(/Limit reached/)
+    .waitFor();
+  await click("[data-remove]");
+  await $("#limits")
+    .getByText(/No limits/)
+    .waitFor();
+  await click("#limit");
+  await fill("value", "20");
+  await save();
+  await $("#remaining").getByText(/8\.00/).waitFor();
+  await click("[data-range=today]");
+  await click("[data-range=week]");
+  await click("[data-range=all]");
+  await $("#category").selectOption("Bills");
+  assert.equal(await $(".line").count(), 0);
+  await $("#category").selectOption("");
   await click("#settings");
   await $("[name=theme]").selectOption("dark");
   await $("[name=currency]").selectOption("JPY");
   await save();
   await $("#spent").getByText(/1,800/).waitFor();
   await audit("dark");
+  await p.setViewportSize({ width: 360, height: 800 });
+  await click("#add");
+  await audit("mobile dialog");
+  await click("#close");
   await click("#logout");
   await $("#login button:enabled").waitFor();
   await fill("email", email);
@@ -212,6 +242,57 @@ try {
   await submit();
   await $("[data-edit]").first().waitFor();
   assert.equal(await $(".line").count(), 2);
+  // Exercise multiple ledger and print pages with a disposable authenticated emulator account.
+  await p.evaluate(async () => {
+    const api = await import("/js/firebase-config.js");
+    if (api.app.options.projectId !== "demo-expense-tracker-security")
+      throw Error("Demo project required");
+    const uid = api.auth.currentUser.uid;
+    const col = api.collection(api.db, "users", uid, "expenses");
+    await Promise.all(
+      Array.from({ length: 55 }, (_, i) =>
+        api.addDoc(col, {
+          amount: 1,
+          userId: uid,
+          description: "Legacy row " + i,
+          category: "Bills",
+          date: "2024-02-29",
+        }),
+      ),
+    );
+  });
+  await p.reload();
+  await $("#count")
+    .getByText(/57 entries/)
+    .waitFor();
+  assert.equal(await $(".line").count(), 50);
+  await click("#more");
+  assert.equal(await $(".line").count(), 57);
+  await $("#from").fill("2024-02-29");
+  await $("#to").fill("2024-02-29");
+  assert.match(await $("#count").innerText(), /8,250/);
+  await click("#preview");
+  await p.emulateMedia({ media: "print" });
+  const large = await pdfjs.getDocument({
+    data: new Uint8Array(await p.pdf()),
+    useSystemFonts: true,
+  }).promise;
+  console.log("PDF pages", large.numPages);
+  assert.ok(large.numPages > 1);
+  let printed = "";
+  for (let i = 1; i <= large.numPages; i++) {
+    const pg = await large.getPage(i);
+    printed += (await pg.getTextContent()).items
+      .map((item) => item.str)
+      .join(" ");
+  }
+  assert.equal((printed.match(/Legacy row/g) || []).length, 55);
+  assert.ok(!printed.includes("Spending analysis"));
+  const last = await large.getPage(large.numPages);
+  assert.ok(
+    (await last.getTextContent()).items.some((i) => i.str.includes("8250")),
+  );
+  await large.cleanup();
   assert.deepEqual(issues, []);
   console.log("PASS browser");
 } catch (err) {

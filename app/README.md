@@ -1,157 +1,27 @@
-# 💰 Expense Tracker — Full Stack Web Application
+# Expense Tracker v2
 
-[![Live Demo](https://img.shields.io/badge/Demo-Live%20Application-brightgreen?style=for-the-badge&logo=firebase)](https://expense-tracker-app-fb8cc.web.app/)
-[![Firebase](https://img.shields.io/badge/Firebase-Auth%20%7C%20Firestore%20%7C%20Hosting-orange?style=for-the-badge&logo=firebase)](https://firebase.google.com/)
-[![JavaScript](https://img.shields.io/badge/ES6+-JavaScript-yellow?style=for-the-badge&logo=javascript)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![Chart.js](https://img.shields.io/badge/Chart.js-Analytics-FF6384?style=for-the-badge&logo=chartdotjs)](https://www.chartjs.org/)
+Run commands from `app/`. This branch keeps the original showcase one level up. The v1 manual remains available at commit 460f7d7.
 
-A modern, responsive Full Stack Expense Tracking Web Application built with **HTML5, CSS3, vanilla JavaScript (ES6 Modules)**, and backed by **Firebase Authentication, Cloud Firestore, and Firebase Hosting**.
+## Local verification
 
-The application empowers users to monitor personal finances, analyze monthly spending patterns with interactive visual charts, set custom monthly budgets with alert thresholds, export data to CSV and PDF, and customize their interface with multi-currency and dark/light mode support.
+Use Node 22.20 or newer, npm, Chrome, Java 21+ and the Firebase CLI on PATH. Install with `npm ci`. Run `npm test` for calendar, money, recurrence, snapshot and security utility checks. Run `npm run test:emulators` on free loopback ports 8080, 9099 and 5100. This starts a disposable demo project, clears its test Firestore data, runs ownership checks, and exercises Chrome with real emulator authentication and database calls. Keep this separate from any persistent development data.
 
----
+For already-running emulators use `node tests/security-rules.test.js` followed by `npm run test:browser`. Set RULES_PORT if Firestore uses a different local port. The browser test injects the demo SDK configuration, allows loopback connections in the test response only, uses a fixed exchange-rate feed and writes screenshots to docs/screens. Firebase SDK imports need network access. The unknown reset address and missing-page checks can produce expected HTTP 400 and 404 responses.
 
-## 🌐 Live Demo
+## Preview with your own configuration
 
-🔗 **Live Application URL:** [https://expense-tracker-app-fb8cc.web.app/](https://expense-tracker-app-fb8cc.web.app/)
+Use an isolated disposable copy of app for configuration. Enable Firebase email/password and Firestore in a dedicated **non-production** project. Fill only the web configuration in js/firebase-config.js in that copy using the example as reference. Keep configured files out of Git. Never put service keys in the browser. Verify authorized domains, App Check settings, rules and indexes in that project. Run Firebase Hosting locally against that staging project with `firebase emulators:start --only hosting --project STAGING_ID`. This mode connects to the configured backend, so verify the project IDs first.
 
----
+Open the root for the public page, /login.html for existing accounts and /dashboard.html for the authenticated ledger. A signed-in visitor can open the dashboard directly. Alt+N opens a new purchase. Settings changes the reporting currency, exchange rates and device theme. The account signs out after 20 minutes of inactivity.
 
-## ✨ Key Features
+## Accounting and operations
 
-### 🔐 Authentication & Account Management
-- **User Registration & Login:** Secure authentication powered by Firebase Auth (Email/Password).
-- **Password Reset:** Dedicated forgot-password recovery workflow sending reset emails via Firebase.
-- **Session Persistence:** Remembers user session with customizable "Remember me" option.
-- **User Data Isolation:** Every user's data is stored securely in Firestore scoped strictly under their unique User ID (`UID`).
-- **Legal & Privacy Protection:** Terms & Conditions and Privacy Policy modals built directly into the onboarding flow.
+- ISO calendar days stay as strings. Date ranges include both ends. The current month includes every recorded day in that month. Last 7 days includes today.
+- A new entry has integer units, currency, units-per-USD rate, quote time and a USD amount for compatibility. USD uses parity. JPY uses whole yen and the other six currencies use hundredths. An explicit correction replaces only the effective basis, leaving the initial record intact. Description edits preserve both bases.
+- The original currency uses its exact units. Foreign reporting converts through the saved USD basis at the displayed reporting quote. Half ties round up per positive line. The dashboard sums the same integers as the report. A missing feed leaves USD available. Legacy rows retain their actual stored USD amounts. Unknown originals stay unknown.
+- Every refresh reads the owner's expenses once. Filters and charts use that snapshot. Rendering starts with 50 ledger rows. Network reads still scale with ledger size. No production volume benchmark was available.
+- Limits repeat each calendar month. Overall and category comparisons are independent. Warnings at 80% and 100% appear in the app. Category limits are never added to the overall limit.
+- Weekly and monthly schedules post on review. Monthly dates clamp to month end and regain their anchor afterwards. Review processes up to 100 dates. Deterministic IDs, existing-document checks and a transactional cursor protect retries. Edit affects future postings. Stop retains posted entries. Review again for longer backlogs.
+- Report preview, CSV and browser Print / Save PDF share the same rows. CSV escapes formulas and quotes. Invalid legacy dates need manual repair before export. There is no automatic bulk migration or bank import.
 
-### 💳 Complete Expense Management (CRUD)
-- **Add Expenses:** Log amount, category (Food, Rent, Shopping, Utilities, Entertainment, etc.), description, and date.
-- **View & Filter:** Real-time table display with date and category filtering.
-- **Edit Records:** Intuitive modal-based editing for updating existing transactions in real time.
-- **Delete Records:** Remove redundant or mistaken expense entries with instant Firestore synchronization.
-
-### 📊 Financial Analytics & Visualizations
-- **Category Spending Distribution:** Interactive donut/pie chart showcasing expenses per category via Chart.js.
-- **Monthly Expenditure Trends:** Dynamic bar chart featuring gradient styling and monthly spending aggregates.
-- **Instant UI Updates:** All charts automatically refresh upon adding, editing, or deleting an expense.
-
-### 🎯 Monthly Budget System
-- **Budget Goal Setting:** Set and update custom monthly spending limits saved directly to Firestore.
-- **Live Utilization Tracking:** Visual progress bar tracking current month's expenditure against budget.
-- **Smart Warning Indicators:**
-  - 🟢 **Normal:** Spending within comfortable range.
-  - 🟡 **Warning (80%+):** Caution prompt as spending approaches threshold.
-  - 🔴 **Exceeded (100%+):** Critical alert warning user of budget overrun.
-
-### 💱 Multi-Currency Support
-- Switch between major global currencies:
-  - **USD ($)**, **INR (₹)**, **EUR (€)**, **GBP (£)**, **JPY (¥)**, **CAD ($)**, **AUD ($)**
-- User's currency preference is saved to Firestore and persists across sessions and devices.
-- Dynamic formatting with proper localization and thousand separators.
-
-### 📥 Data Export (CSV & PDF)
-- **CSV Export:** Clean format with UTF-8 BOM encoding for seamless Excel import and date-safe formatting.
-- **PDF Export:** Polished, branded report created using `jsPDF` and `jspdf-autotable`, including metadata, expense table, and category breakdown.
-
-### 🌓 Dark / Light Mode Theme
-- High-contrast, accessibility-tested themes (Dark and Light modes).
-- Theme preferences saved to `localStorage` for instant application on return visits.
-
----
-
-## 🛠️ Technology Stack
-
-| Layer | Technologies |
-|---|---|
-| **Frontend UI** | HTML5, CSS3 (CSS Variables, Flexbox, Grid), Font Awesome 6, Google Fonts |
-| **Logic & Scripting** | Vanilla JavaScript (ES6 Modules, Async/Await) |
-| **Backend & Database** | Firebase Authentication, Cloud Firestore Database |
-| **Data Visualizations** | Chart.js 4.x |
-| **Export Engines** | jsPDF, jsPDF-AutoTable |
-| **Hosting & Deployment**| Firebase Hosting |
-
----
-
-## 📁 Project Architecture & File Structure
-
-```
-expense-tracker-fullstack/
-├── css/
-│   ├── dashboard.css       # Futuristic Quantum Fintech dashboard design system
-│   └── style.css           # Auth pages cyberpunk design system tokens & layout
-├── js/
-│   ├── app.js              # Login flow, validations & UI notifications
-│   ├── auth-errors.js      # Centralized Firebase authentication error mapper
-│   ├── dashboard.js        # Main dashboard logic: Firestore CRUD, Charts, Budget, Exports
-│   ├── firebase-config.js  # Firebase SDK initialization & exported services
-│   ├── forgot-password.js  # Password reset logic & email triggers
-│   ├── security-utils.js   # XSS escaping, CSV sanitization, brute-force rate limiter
-│   └── signup.js           # Signup validation, strength checker & modal interactions
-├── tests/
-│   ├── security-rules.test.js # Firestore Security Rules unit test suite (29 tests)
-│   └── security-utils.test.js # Client-side security utilities test suite (27 tests)
-├── .firebaserc             # Firebase project configuration
-├── .gitignore              # Git ignore rules for dependencies and build artifacts
-├── .vercelignore           # Vercel deployment exclusions
-├── 404.html                # Custom 404 page for Firebase hosting
-├── dashboard.html          # Main application dashboard (Quantum Wealth Deck)
-├── firebase.json           # Firebase Hosting rewrites, headers & CSP
-├── firestore.rules         # Hardened Firestore security rules (strict schema & UID isolation)
-├── forgot-password.html    # Password reset view
-├── index.html              # Landing and login page
-├── package.json            # Project dependencies manifest & test scripts
-├── signup.html             # User registration page
-├── storage.rules           # Storage security rules (owner-isolated access)
-└── README.md               # Project documentation
-```
-
----
-
-## 🚀 Local Development Setup
-
-To run this project locally on your machine:
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/PratyushRaj03/expense-tracker-fullstack.git
-   cd expense-tracker-fullstack
-   ```
-
-2. **Serve the project:**
-   Because the project uses ES6 Modules (`type="module"`), it must be served via a local HTTP server:
-   - **Using VS Code Live Server:** Right click `index.html` and select **"Open with Live Server"**.
-   - **Using Python:**
-     ```bash
-     python -m http.server 8000
-     ```
-   - **Using Node `serve`:**
-     ```bash
-     npx serve .
-     ```
-
-3. **Open in browser:**
-   Navigate to `http://localhost:8000` (or the URL provided by your local server).
-
----
-
-## 🔒 Security & Data Privacy
-
-- **User Isolation:** All expense documents are stored under `/users/{userId}/expenses/{expenseId}`.
-- **Firestore Security Rules:** Ensure each authenticated user can read, create, update, and delete only their own records.
-- **Credentials:** No sensitive credentials or secrets are committed. Firebase Web API keys are scoped for client authentication and protected by Firebase Security Rules.
-
----
-
-## 👤 Author
-
-**Pratyush Raj Srivastava**  
-- GitHub: [@PratyushRaj03](https://github.com/PratyushRaj03)
-- Live App: [expense-tracker-app-fb8cc.web.app](https://expense-tracker-app-fb8cc.web.app/)
-
----
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
+See [verification and rollback](../docs/V2_VERIFICATION.md) before any release.

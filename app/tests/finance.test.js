@@ -80,3 +80,36 @@ test("month end anchor, retries and weekly schedules", () => {
   assert.deepEqual(due({ ...t, date: batch.cursor }, end).list, []);
   assert.equal(due({ ...t, frequency: "weekly" }, "2024-02-07").list.length, 2);
 });
+import { readLedger, monthEnd } from "../js/finance.js";
+test("reversible legacy snapshot import and correction", () => {
+  const old = Object.freeze({
+    id: "a",
+    date: "2024-02-29",
+    description: "Fare",
+    category: "Transport",
+    amount: 5.25,
+  });
+  const invalid = { ...old, date: "2023-02-29" };
+  const records = [invalid, old];
+  const { valid, invalid: bad } = readLedger(records);
+  assert.deepEqual(valid, [old]);
+  assert.deepEqual(bad, [invalid]);
+  assert.deepEqual(records, [invalid, old]);
+  const corrected = { ...old, correction: money("80", "INR", quote) };
+  assert.match(
+    report(summary([corrected], "USD", quote))[1][3],
+    /legacy USD 5.25.*80.00 INR/,
+  );
+  assert.equal(summary([corrected], "USD", quote).total, 100);
+  assert.equal(summary(valid, "USD", quote).total, 525);
+  assert.equal(monthEnd(old.date), old.date);
+  assert.throws(() => summary(valid, "USD", quote, { to: "2023-02-29" }));
+});
+test("historical basis survives a change to reporting quotes", () => {
+  const row = Object.freeze(money("80", "INR", quote));
+  assert.equal(converted(row, "USD", { USD: 1, INR: 100 }), 100);
+  assert.equal(converted(row, "INR", { INR: 100 }), 8000);
+  assert.equal(row.rate, 80);
+  for (const v of ["1e5", "0", "-1", "Infinity", "0.001"])
+    assert.throws(() => minor(v, "USD"));
+});

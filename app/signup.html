@@ -50,7 +50,23 @@
             name="confirmation"
             autocomplete="new-password"
             required /></label
-        ><label><input type="checkbox" name="reveal" /> Show password</label
+        ><label><input type="checkbox" name="reveal" /> Show password</label>
+        <details>
+          <summary>Account terms</summary>
+          Keep your login private. Use your own account, check entries and rates
+          before relying on a report, and protect any copies you download.
+        </details>
+        <details>
+          <summary>Privacy notice</summary>
+          Firebase handles sign-in and stores your profile and records. Client
+          access is restricted by account ID. Reports are calculated in your
+          browser. The app requests USD rates from ExchangeRate-API without
+          sending your entries. This device may retain your session, preferences
+          and sign-in attempt counters.
+        </details>
+        <label
+          ><input type="checkbox" name="terms" required /> I agree to the
+          account terms and have read the privacy notice.</label
         ><button disabled>Create account</button
         ><output role="status">Connecting to Firebase…</output>
       </form>

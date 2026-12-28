@@ -31,7 +31,6 @@ async function runRulesTests() {
     },
   });
 
-  await testEnv.clearFirestore();
   let passed = 0;
   let failed = 0;
 
