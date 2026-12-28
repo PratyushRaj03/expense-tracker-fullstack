@@ -1,104 +1,190 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Expense Tracker | Quantum Vault Login</title>
-    <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-    <div class="container">
-        <div class="login-card">
-            <div class="logo-wrapper">
-                <div class="logo">
-                    <img src="assets/logo.svg" alt="Expense Tracker Logo" class="brand-logo-img">
-                </div>
-                <h2>QUANTUM // LEDGER</h2>
-            </div>
-
-            <div class="header">
-                <div class="telemetry-tag">
-                    <span class="telemetry-beacon"></span>
-                    <span>SECURE QUANTUM PROTOCOL</span>
-                </div>
-                <h1>System Access</h1>
-                <p>Authenticate credentials to decrypt your autonomous wealth ledger</p>
-            </div>
-
-            <form id="loginForm" class="login-form">
-                <div class="input-group">
-                    <div class="input-icon">
-                        <i class="fas fa-terminal"></i>
-                    </div>
-                    <div class="input-field">
-                        <label for="email">Operator Email Identifier</label>
-                        <input 
-                            type="email" 
-                            id="email" 
-                            name="email" 
-                            placeholder="operator@quantum.vault"
-                            required
-                        >
-                        <div class="input-highlight"></div>
-                        <div class="error-message" id="emailError"></div>
-                    </div>
-                </div>
-
-                <div class="input-group">
-                    <div class="input-icon">
-                        <i class="fas fa-shield-alt"></i>
-                    </div>
-                    <div class="input-field">
-                        <label for="password">Passcode Authorization</label>
-                        <div class="password-wrapper">
-                            <input 
-                                type="password" 
-                                id="password" 
-                                name="password" 
-                                placeholder="••••••••••••"
-                                required
-                            >
-                            <button type="button" class="toggle-password" id="togglePassword" aria-label="Toggle password visibility">
-                                <i class="fas fa-eye"></i>
-                            </button>
-                        </div>
-                        <div class="input-highlight"></div>
-                        <div class="error-message" id="passwordError"></div>
-                    </div>
-                </div>
-
-                <div class="form-options">
-                    <label class="remember-checkbox">
-                        <input type="checkbox" id="remember">
-                        <span class="checkbox-custom"></span>
-                        <span class="checkbox-label">Retain cached session</span>
-                    </label>
-                    <a href="forgot-password.html" class="forgot-link" id="forgotPassword">Recover key?</a>
-                </div>
-
-                <button type="submit" class="login-btn" id="loginBtn">
-                    <span class="btn-text">INITIALIZE DECRYPT</span>
-                    <span class="btn-loader" style="display: none;">
-                        <i class="fas fa-circle-notch fa-spin"></i>
-                    </span>
-                </button>
-
-                <p class="signup-text">
-                    New operator? 
-                    <a href="signup.html" id="signupLink">Deploy new ledger node</a>
-                </p>
-            </form>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>A clearer monthly ledger · Expense Tracker</title>
+    <link rel="icon" href="assets/folio.svg" />
+    <link rel="stylesheet" href="css/style.css" />
+    <meta
+      name="description"
+      content="Track everyday expenses in seven currencies, plan monthly budgets and check every line before you export."
+    />
+    <link rel="canonical" href="https://expense-tracker-app-fb8cc.web.app/" />
+    <meta
+      property="og:title"
+      content="Expense Tracker · A clearer monthly ledger"
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://expense-tracker-app-fb8cc.web.app/"
+    />
+    <meta
+      property="og:description"
+      content="Record purchases, track spending and prepare monthly reports."
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="index.html"
+        ><img width="32" height="36" src="assets/folio.svg" alt="" />Expense
+        Tracker</a
+      >
+      <nav>
+        <a href="#inside">Features</a><a href="#faq">FAQ</a
+        ><a href="login.html">Sign in</a
+        ><a class="btn" href="signup.html">Get started</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero">
+        <div>
+          <small>Personal finance &nbsp; / &nbsp; Monthly ledger</small>
+          <h1>
+            Where did the<br />
+            month <em>go?</em>
+          </h1>
+          <p>
+            See how everyday purchases add up. Keep the amount you paid in its
+            original currency and review the month in yours.
+          </p>
+          <a class="btn" href="signup.html">Start your ledger &nbsp; ↗</a>
+          <a href="login.html">Sign in</a>
         </div>
-    </div>
-
-    <!-- Scripts -->
-    <script type="module" src="js/firebase-config.js"></script>
-    <script type="module" src="js/auth-errors.js"></script>
-    <script type="module" src="js/app.js"></script>
-</body>
+        <figure>
+          <svg
+            viewBox="0 0 500 475"
+            role="img"
+            aria-label="An illustrated forest-green ledger and itemised receipt in front of a setting sun"
+          >
+            <defs>
+              <pattern
+                id="rule"
+                width="10"
+                height="8"
+                patternUnits="userSpaceOnUse"
+              >
+                <path d="M0 0h10" stroke="#ecd9a5" />
+              </pattern>
+            </defs>
+            <circle cx="285" cy="198" r="186" fill="#c45c35" />
+            <circle cx="285" cy="198" r="186" fill="url(#rule)" />
+            <g transform="rotate(-12 200 250)">
+              <rect
+                x="52"
+                y="88"
+                width="258"
+                height="338"
+                rx="9"
+                fill="#122f27"
+              />
+              <rect
+                x="53"
+                y="78"
+                width="255"
+                height="334"
+                rx="8"
+                fill="#18523f"
+              />
+              <path
+                stroke="#dfc692"
+                fill="none"
+                d="M81 78v334M94 92h199v305H94zM115 210h157M115 215h157"
+              />
+              <text
+                x="114"
+                y="188"
+                font-family="Georgia"
+                font-size="42"
+                fill="#f1dab0"
+              >
+                Ledger
+              </text>
+            </g>
+            <g transform="rotate(10 350 280)">
+              <path
+                fill="#fffaf0"
+                stroke="#573d2c"
+                d="M253 160h190v259l-19-10-19 10-19-10-19 10-19-10-19 10-19-10-19 10-19-10-19 10Z"
+              />
+              <path
+                stroke="#876951"
+                stroke-dasharray="4 3"
+                d="M272 214h152M272 350h152"
+              />
+              <g font-family="monospace" font-size="16" fill="#293d33">
+                <text x="273" y="198">MONTHLY REPORT</text>
+                <text x="273" y="253">Groceries</text>
+                <text x="273" y="289">Transport</text>
+                <text x="273" y="325">Bills</text>
+                <text x="273" y="384">CSV / PDF</text>
+              </g>
+              <path
+                stroke="#a14426"
+                stroke-width="3"
+                fill="none"
+                d="M398 247l6 6 13-16m-19 52 6 6 13-16m-19 48 6 6 13-16"
+              />
+            </g>
+          </svg>
+        </figure>
+      </section>
+      <section id="inside">
+        <small>Inside the ledger</small>
+        <div class="columns">
+          <article>
+            <small>01</small>
+            <h2>Keep the receipt</h2>
+            <p>
+              Record what you paid in USD, INR, JPY, CAD, AUD, GBP or EUR.
+              Inspect the exchange rate on each new entry.
+            </p>
+          </article>
+          <article>
+            <small>02</small>
+            <h2>Plan the month</h2>
+            <p>
+              Preview repeat bills before posting them. Set spending limits by
+              category and see a warning at 80%.
+            </p>
+          </article>
+          <article>
+            <small>03</small>
+            <h2>Close the books</h2>
+            <p>
+              Filter by date and category, then check the same itemised totals
+              in your ledger, CSV and printable PDF.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section id="faq">
+        <h2>Before you start</h2>
+        <details open>
+          <summary>Who can read my entries?</summary>
+          Firebase Authentication identifies your account. Firestore rules
+          restrict client access to your own ledger. Exported files stay under
+          your control.
+        </details>
+        <details>
+          <summary>Do I need to connect a bank?</summary>
+          No. You enter purchases yourself. No bank login is required.
+        </details>
+        <details>
+          <summary>Why might a converted total change?</summary>
+          Foreign amounts use the current reporting rate. New purchases keep
+          their recorded amount and rate. Older USD-only entries are labelled
+          separately.
+        </details>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="index.html"
+        ><img width="32" height="36" src="assets/folio.svg" alt="" />Expense
+        Tracker</a
+      ><a href="signup.html">Get started ↗</a>
+    </footer>
+  </body>
 </html>
