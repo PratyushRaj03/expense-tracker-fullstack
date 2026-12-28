@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Welcome back · Expense Tracker</title>
+    <link rel="icon" href="assets/folio.svg" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="index.html"
+        ><img width="32" height="36" src="assets/folio.svg" alt="" />Expense
+        Tracker</a
+      >
+    </header>
+    <main id="main" class="access">
+      <small>Account access</small>
+      <h1>Welcome back</h1>
+      <form id="login">
+        <label
+          >Email<input
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            maxlength="200" /></label
+        ><label
+          >Password<input
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required /></label
+        ><label><input type="checkbox" name="reveal" /> Show password</label
+        ><label
+          ><input type="checkbox" name="remember" /> Remember email on this
+          device</label
+        ><a href="forgot-password.html">Forgot password?</a
+        ><button disabled>Sign in</button
+        ><output role="status">Connecting to Firebase…</output>
+      </form>
+      <a href="signup.html">Create an account</a>
+      <script type="module" src="js/access.js"></script>
+    </main>
+  </body>
+</html>

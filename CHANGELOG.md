@@ -1,5 +1,12 @@
 # Changelog
 
+## V2 · Unreleased · #1
+
+- Separate public landing, account pages and accessible editorial dashboard.
+- Strict local calendar handling, immutable original amounts, explicit corrections, recorded quotes and safe legacy reporting.
+- Single-read ledger summaries, category budgets, reviewed recurring entries, CSV and printable PDF previews.
+- Owner-isolated rules, automated finance, browser, accessibility and emulator coverage. See [verification](docs/V2_VERIFICATION.md) for open release gates.
+
 ## v1.0.0 — 2026-12-24
 
 - Initial public release of **Expense Tracker** packaged as a clean, sanitized source archive (`expense-tracker-fullstack-source-v1.0.0.zip`).

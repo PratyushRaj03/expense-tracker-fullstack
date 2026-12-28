@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Your ledger · Expense Tracker</title>
+    <link rel="icon" href="assets/folio.svg" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="index.html"
+        ><img width="32" height="36" src="assets/folio.svg" alt="" />Expense
+        Tracker</a
+      >
+      <nav>
+        <a href="#ledger">Ledger</a><a href="#plan">Budgets</a
+        ><a href="#repeat">Recurring</a
+        ><button class="plain" id="settings">Settings</button
+        ><button class="plain" id="logout">Sign out</button>
+      </nav>
+    </header>
+    <main id="main">
+      <p id="loading" role="status">Opening your ledger…</p>
+      <div id="workspace" hidden>
+        <div id="repair" role="alert" hidden></div>
+        <section class="overview">
+          <div class="row">
+            <div>
+              <small id="period"></small>
+              <h1>Monthly review</h1>
+            </div>
+            <button id="add" aria-keyshortcuts="Alt+N" title="Alt + N">
+              ＋ Add expense
+            </button>
+          </div>
+          <div class="pair">
+            <div>
+              <p>Spent this calendar month</p>
+              <div class="sum" id="spent"></div>
+              <p id="remaining"></p>
+              <div id="warnings" role="status"></div>
+            </div>
+            <div>
+              <small>By category</small>
+              <div id="breakdown"></div>
+            </div>
+          </div>
+          <p id="basis"></p>
+          <p id="start" hidden>
+            Start with your first purchase. Then set a monthly limit under
+            <a href="#plan">Budgets</a>.
+          </p>
+        </section>
+        <section id="ledger">
+          <div class="row">
+            <h2>Ledger</h2>
+            <button id="preview">Preview report ↗</button>
+          </div>
+          <div class="actions" id="periods">
+            <button data-range="all">All dates</button
+            ><button data-range="today">Today</button
+            ><button data-range="week">Last 7 days</button
+            ><button data-range="month">This month</button>
+          </div>
+          <form id="filters">
+            <label
+              >Search<input
+                type="search"
+                id="search"
+                placeholder="Description" /></label
+            ><label>Category<select id="category"></select></label
+            ><label>From<input type="date" id="from" /></label
+            ><label>Through<input type="date" id="to" /></label
+            ><button class="plain" type="reset">Clear</button>
+          </form>
+          <div id="count" role="status"></div>
+          <div id="entries"></div>
+          <button class="plain" id="more">Show more</button>
+          <h2>Spending analysis</h2>
+          <p>
+            Based on the selected ledger entries. Choose a category to filter.
+          </p>
+          <div class="pair">
+            <div>
+              <h3>By category</h3>
+              <div id="groups"></div>
+            </div>
+            <div>
+              <h3>By month</h3>
+              <div id="months"></div>
+            </div>
+          </div>
+        </section>
+        <section id="plan">
+          <div class="row">
+            <h2>Monthly budgets</h2>
+            <button id="limit">Set limit</button>
+          </div>
+          <p>
+            Each category is tracked independently within the overall budget.
+            Warnings start at 80%.
+          </p>
+          <div id="limits"></div>
+        </section>
+        <section id="repeat">
+          <div class="row">
+            <h2>Recurring expenses</h2>
+            <button id="schedule">New schedule</button>
+          </div>
+          <p>
+            Review and post due entries here. Each occurrence uses its
+            template’s saved rate. Stopping a schedule keeps posted entries.
+          </p>
+          <div id="templates"></div>
+        </section>
+      </div>
+    </main>
+    <div id="notice" role="status"></div>
+    <dialog aria-labelledby="title">
+      <div class="row">
+        <h2 id="title"></h2>
+        <button id="close" class="plain">Close</button>
+      </div>
+      <div id="content"></div>
+      <output id="error" role="alert"></output>
+    </dialog>
+    <script type="module" src="js/dashboard.js"></script>
+  </body>
+</html>

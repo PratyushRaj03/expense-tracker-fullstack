@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Open a ledger · Expense Tracker</title>
+    <link rel="icon" href="assets/folio.svg" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="index.html"
+        ><img width="32" height="36" src="assets/folio.svg" alt="" />Expense
+        Tracker</a
+      >
+    </header>
+    <main id="main" class="access">
+      <small>Account access</small>
+      <h1>Open a ledger</h1>
+      <form id="signup">
+        <label
+          >Full name<input
+            name="fullName"
+            autocomplete="name"
+            required
+            minlength="2"
+            maxlength="100" /></label
+        ><label
+          >Email<input
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            maxlength="200" /></label
+        ><label
+          >Password<input
+            name="password"
+            type="password"
+            autocomplete="new-password"
+            required
+        /></label>
+        <p>
+          Use at least eight characters with uppercase and lowercase letters, a
+          number and a symbol.
+        </p>
+        <label
+          >Confirm password<input
+            type="password"
+            name="confirmation"
+            autocomplete="new-password"
+            required /></label
+        ><label><input type="checkbox" name="reveal" /> Show password</label>
+        <details>
+          <summary>Account terms</summary>
+          Keep your login private. Use your own account, check entries and rates
+          before relying on a report, and protect any copies you download.
+        </details>
+        <details>
+          <summary>Privacy notice</summary>
+          Firebase handles sign-in and stores your profile and records. Client
+          access is restricted by account ID. Reports are calculated in your
+          browser. The app requests USD rates from ExchangeRate-API without
+          sending your entries. This device may retain your session, preferences
+          and sign-in attempt counters.
+        </details>
+        <label
+          ><input type="checkbox" name="terms" required /> I agree to the
+          account terms and have read the privacy notice.</label
+        ><button disabled>Create account</button
+        ><output role="status">Connecting to Firebase…</output>
+      </form>
+      <a href="login.html">Back to sign in</a>
+      <script type="module" src="js/access.js"></script>
+    </main>
+  </body>
+</html>
