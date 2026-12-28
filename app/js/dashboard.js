@@ -42,7 +42,18 @@ function notify(message, undo) {
   }
   timer = setTimeout(() => $("notice").replaceChildren(), undo ? 15000 : 6000);
 }
+let returnTarget;
+dialog.addEventListener("close", () => {
+  if (returnTarget?.isConnected) returnTarget.focus();
+  else if (returnTarget?.dataset.record) {
+    const row = Array.from(document.querySelectorAll("[data-record]")).find(
+      (b) => b.dataset.record === returnTarget.dataset.record,
+    );
+    (row || $("search")).focus();
+  }
+});
 function modal(title, html, submit, label = "Save") {
+  returnTarget = document.activeElement;
   $("title").textContent = title;
   $("error").textContent = "";
   dialog.className = submit ? "" : "report";
@@ -62,6 +73,13 @@ dialog.oncancel = (e) => {
 };
 async function act(fn, message = "Saved") {
   if (busy) return notify("Finishing the previous change. Please retry.");
+  if (!navigator.onLine) {
+    const message =
+      "Offline. Reconnect before saving. Your changes are still here.";
+    if (dialog.open) $("error").textContent = message;
+    else notify(message);
+    return;
+  }
   busy = true;
   $("workspace").inert = true;
   const controls = [...dialog.querySelectorAll("button")];
@@ -89,8 +107,11 @@ async function rates() {
     const response = await fetch("https://open.er-api.com/v6/latest/USD", {
       signal: AbortSignal.timeout(6000),
     });
+    if (!response.ok) throw Error();
     const data = await response.json();
     if (
+      data.result === "error" ||
+      !Number.isFinite(data.time_last_update_unix) ||
       data.base_code !== "USD" ||
       data.rates.USD !== 1 ||
       !F.codes.every((c) => Number.isFinite(data.rates[c]) && data.rates[c] > 0)
@@ -100,14 +121,17 @@ async function rates() {
       rates: data.rates,
       asOf: new Date(data.time_last_update_unix * 1000).toISOString(),
     };
+    return true;
   } catch {
-    notify("Rates unavailable. Keeping the last available basis.");
+    return false;
   }
 }
 async function list(name) {
   const snap = await api.getDocs(
     api.collection(api.db, "users", user.uid, name),
   );
+  if (snap.metadata.fromCache)
+    throw Error("Offline. Reconnect and retry to get complete balances.");
   return snap.docs.map((d) => ({ ...d.data(), id: d.id }));
 }
 async function load() {
@@ -118,6 +142,7 @@ async function load() {
       list("schedules"),
       api.getDoc(ref()),
     ]);
+    if (p.metadata.fromCache) throw Error("Offline. Reconnect and retry.");
     if (!p.exists())
       await api.setDoc(ref(), {
         name: user.displayName || "Account holder",
@@ -353,6 +378,8 @@ function render() {
           esc(original(r)) +
           '</span></div><button class="plain" data-edit="' +
           i +
+          '" data-record="' +
+          esc(r.id) +
           '" aria-label="Edit ' +
           esc(r.description) +
           '">Edit</button></div>',
@@ -543,7 +570,10 @@ $("main").onclick = (e) => {
   const d = e.target.closest("button")?.dataset;
   if (!d) return;
   if (d.range) period(d.range);
-  if (d.edit) entry(result.lines[d.edit]);
+  if (d.edit) {
+    e.target.closest("button").focus();
+    entry(result.lines[d.edit]);
+  }
   if (d.limit) budget(limits[d.limit]);
   if (d.remove) removeBudget(limits[d.remove]);
   if (d.template) entry(templates[d.template], true);
@@ -623,7 +653,10 @@ $("settings").onclick = () => {
       options(["system", "light", "dark"]) +
       '</select></label><label><input type="checkbox" name="refresh"> Refresh exchange rates</label>',
     async (v) => {
-      if (v.refresh) await rates();
+      if (v.refresh && !(await rates()))
+        throw Error(
+          "Rate refresh failed. Your previous rates and settings are unchanged.",
+        );
       if (!quote.rates[v.currency])
         throw Error("Rate unavailable. Try refreshing.");
       await api.updateDoc(ref(), { preferredCurrency: v.currency });
@@ -643,8 +676,12 @@ document.addEventListener("keydown", (e) => {
     !$("workspace").hidden
   ) {
     e.preventDefault();
+    $("add").focus();
     entry();
   }
+});
+window.addEventListener("online", () => {
+  if (user && !busy && $("workspace").hidden) load();
 });
 let timeout = false;
 async function logout(idle = false) {

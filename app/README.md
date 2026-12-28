@@ -8,9 +8,13 @@ Use Node 22.20 or newer, npm, Chrome, Java 21+ and the Firebase CLI on PATH. Ins
 
 For already-running emulators use `node tests/security-rules.test.js` followed by `npm run test:browser`. Set RULES_PORT if Firestore uses a different local port. The browser test injects the demo SDK configuration, allows loopback connections in the test response only, uses a fixed exchange-rate feed and writes screenshots to docs/screens. Firebase SDK imports need network access. The unknown reset address and missing-page checks can produce expected HTTP 400 and 404 responses.
 
-## Preview with your own configuration
+## Hosting and release verification
 
-Use an isolated disposable copy of app for configuration. Enable Firebase email/password and Firestore in a dedicated **non-production** project. Fill only the web configuration in js/firebase-config.js in that copy using the example as reference. Keep configured files out of Git. Never put service keys in the browser. Verify authorized domains, App Check settings, rules and indexes in that project. Run Firebase Hosting locally against that staging project with `firebase emulators:start --only hosting --project STAGING_ID`. This mode connects to the configured backend, so verify the project IDs first.
+Run `npm run build` to generate the local test bundle. Firebase Hosting serves only the 15 approved files in dist/. Do not edit generated files. Source configuration stays sanitized. The predeploy hook requires FIREBASE_WEB_CONFIG_FILE to point to an external JSON file containing only the selected project's web app settings. It compares projectId to the Firebase CLI target and copies six public web fields into the generated module. It rejects missing configuration and mismatched projects. Never supply an admin key or service account.
+
+Install Playwright's Firefox and WebKit browsers with `npx playwright-core install firefox webkit`. Run `npm run test:release` for the live exchange provider, blackout, offline recovery, mixed currencies, concurrent posting, large history and accessibility checks against disposable demo Auth and Firestore. Windows WebKit uses long polling for the local emulator. Test traffic stays on loopback apart from SDK downloads and the public rate feed.
+
+Before remote staging, confirm the isolated project's web app, email provider, domains, App Check, rules and indexes. Use separate web configuration files and explicit CLI targets for staging and production. Preserve the existing Hosting version and database backup. Follow the release gates in the verification document.
 
 Open the root for the public page, /login.html for existing accounts and /dashboard.html for the authenticated ledger. A signed-in visitor can open the dashboard directly. Alt+N opens a new purchase. Settings changes the reporting currency, exchange rates and device theme. The account signs out after 20 minutes of inactivity.
 

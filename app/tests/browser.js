@@ -1,8 +1,7 @@
 import { chromium } from "playwright-core";
 import { readFileSync, mkdirSync } from "node:fs";
 import assert from "node:assert/strict";
-const base = "http://127.0.0.1:5100/",
-  port = Number(process.env.RULES_PORT || 8080);
+import { base, configureDemo } from "./demo.js";
 const browser = await chromium.launch({ channel: "chrome" });
 const p = await browser.newPage();
 await p.context().grantPermissions(["local-network-access"], { origin: base });
@@ -17,36 +16,7 @@ p.on("console", (m) => {
   if (m.type() === "error") console.log(m.text().slice(0, 180));
 });
 p.on("dialog", (d) => d.accept());
-await p.route(base + "**", async (route) => {
-  const req = route.request();
-  if (req.url().endsWith("firebase-config.js")) {
-    const sdk = "https://www.gstatic.com/firebasejs/10.8.0/firebase-";
-    const body =
-      readFileSync("js/firebase-config.example.js", "utf8")
-        .replaceAll("YOUR_PROJECT_ID", "demo-expense-tracker-security")
-        .replace("YOUR_FIREBASE_API_KEY", "demo-key") +
-      "import {connectAuthEmulator} from '" +
-      sdk +
-      "auth.js';import {connectFirestoreEmulator} from '" +
-      sdk +
-      "firestore.js';connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});connectFirestoreEmulator(db,'127.0.0.1'," +
-      port +
-      ");";
-    return route.fulfill({ body, contentType: "text/javascript" });
-  }
-  if (req.resourceType() === "document") {
-    const response = await route.fetch(),
-      headers = response.headers();
-    headers["content-security-policy"] = headers[
-      "content-security-policy"
-    ].replace(
-      "connect-src",
-      "connect-src http://127.0.0.1:9099 http://127.0.0.1:" + port,
-    );
-    return route.fulfill({ response, headers });
-  }
-  await route.continue();
-});
+await configureDemo(p);
 await p.route("https://open.er-api.com/**", (r) =>
   r.fulfill({
     json: {
