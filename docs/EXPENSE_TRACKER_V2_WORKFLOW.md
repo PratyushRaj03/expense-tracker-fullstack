@@ -92,3 +92,57 @@ The exact status changes required are:
 The project is complete for all checks available in this environment. The
 remaining manual checks require an iOS/macOS device, assistive technology and
 mailbox access.
+
+## v2.1 premium redesign · 2026-12-28
+
+Status: **IMPLEMENTED ON FEATURE BRANCH · STAGING PREVIEW READY · OWNER
+APPROVAL PENDING**.
+
+### Implemented
+
+- Original premium finance design system with Manrope typography, semantic
+  neutrals, a distinctive green accent and light/dark themes.
+- Completely redesigned public landing, account screens, dashboard, dialogs,
+  loading/error states and 404 page.
+- Collapsible desktop sidebar and mobile-specific navigation.
+- Reorganized dashboard with summary, category view, ledger, analysis,
+  budgets and recurring sections.
+- Reusable primary, secondary, tertiary, icon and destructive control styles.
+- Responsive bottom-sheet dialogs, touch-friendly controls and mobile filters.
+- Motion system with restrained transitions and reduced-motion handling.
+- Actual application dashboard preview captured from the redesigned interface.
+
+### Verified
+
+- Finance unit tests: 6 passed.
+- Security utility tests: 27 passed.
+- Firestore rules tests: 45 passed.
+- Hosting allowlist and binary preview asset verification passed.
+- Full emulator Auth, Hosting, Firestore and browser suite passed.
+- Chrome, Firefox and Windows WebKit release suite passed.
+- Staging CRUD, responsive widths, account isolation and reset request passed.
+- Axe checks passed on the landing page and dashboard.
+- Responsive QA passed at 360, 390, 430, 768, 1024 and 1440 px.
+- CSV/PDF reconciliation and 2,504-entry browser coverage passed.
+- Light and dark desktop/mobile screenshots captured.
+
+### Staging preview
+
+The isolated staging project is:
+
+`expense-v2-stage-20261228`
+
+Preview URL:
+
+https://expense-v2-stage-20261228.web.app/
+
+No production deployment is part of this branch. The existing production
+deployment remains unchanged until the owner approves the v2.1 design.
+
+### Remaining manual checks
+
+- Native iOS Safari compatibility requires an iOS/macOS device.
+- Manual screen-reader review requires assistive technology.
+- Actual password reset email receipt requires mailbox access.
+
+These checks remain documented as unavailable, not passed.

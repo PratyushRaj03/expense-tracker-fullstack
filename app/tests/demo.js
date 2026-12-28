@@ -35,7 +35,10 @@ export async function configureDemo(
     if (req.resourceType() === "document") {
       const response = await route.fetch(),
         headers = response.headers();
-      headers["content-security-policy"] = headers["content-security-policy"]
+      const policy =
+        headers["content-security-policy"] ||
+        "default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://*.googleusercontent.com https://www.gstatic.com; connect-src 'self' https://*.googleapis.com https://open.er-api.com; frame-src 'self' https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/ https://*.firebaseapp.com; frame-ancestors 'none';";
+      headers["content-security-policy"] = policy
         .replace("frame-src", "frame-src http://127.0.0.1:9099")
         .replace(
           "connect-src",

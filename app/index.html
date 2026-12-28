@@ -3,26 +3,26 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>A clearer monthly ledger · Expense Tracker</title>
+    <title>Expense Tracker — A clearer personal finance workspace</title>
     <link rel="icon" href="assets/folio.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/style.css" />
     <meta
       name="description"
-      content="Track everyday expenses in seven currencies, plan monthly budgets and check every line before you export."
+      content="Track expenses in their original currency, plan category budgets and prepare accurate reports."
     />
     <link rel="canonical" href="https://expense-tracker-app-fb8cc.web.app/" />
-    <meta
-      property="og:title"
-      content="Expense Tracker · A clearer monthly ledger"
-    />
+    <meta property="og:title" content="Expense Tracker — Personal finance, clearly" />
     <meta property="og:type" content="website" />
-    <meta
-      property="og:url"
-      content="https://expense-tracker-app-fb8cc.web.app/"
-    />
+    <meta property="og:url" content="https://expense-tracker-app-fb8cc.web.app/" />
     <meta
       property="og:description"
-      content="Record purchases, track spending and prepare monthly reports."
+      content="Original-currency expense tracking, category budgets, recurring purchases and accurate exports."
     />
     <meta
       property="og:image"
@@ -31,164 +31,218 @@
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header>
-      <a class="brand" href="index.html"
-        ><img width="32" height="36" src="assets/folio.svg" alt="" />Expense
-        Tracker</a
-      >
-      <nav>
-        <a href="#inside">Features</a><a href="#faq">FAQ</a
-        ><a href="login.html">Sign in</a
-        ><a class="btn" href="signup.html">Get started</a>
-      </nav>
-    </header>
-    <main id="main">
-      <section class="hero">
-        <div>
-          <small>Personal finance &nbsp; / &nbsp; Monthly ledger</small>
-          <h1>
-            Where did the<br />
-            month <em>go?</em>
-          </h1>
-          <p>
-            See how everyday purchases add up. Keep the amount you paid in its
-            original currency and review the month in yours.
-          </p>
-          <a class="btn" href="signup.html">Start your ledger &nbsp; ↗</a>
+    <header class="site-header">
+      <div class="container">
+        <a class="brand" href="index.html" aria-label="Expense Tracker home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M5 5h14v14H5zM8 9h8M8 13h5M8 17h3" />
+            </svg>
+          </span>
+          Expense Tracker
+        </a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#inside">Product</a>
+          <a href="#faq">FAQ</a>
           <a href="login.html">Sign in</a>
+          <a class="button" href="signup.html">Start your ledger</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="container hero">
+        <div class="hero-copy">
+          <h1>Know where your <span>money went.</span></h1>
+          <p class="hero-lede">
+            A private expense workspace that preserves the currency you paid,
+            keeps every transaction in context and prepares reports you can
+            trust.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="signup.html">Create your ledger</a>
+            <a class="button secondary" href="login.html">Sign in</a>
+          </div>
+          <div class="hero-proof">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3l7 3v5c0 4.5-2.8 8-7 10-4.2-2-7-5.5-7-10V6z" />
+              <path d="M9 12l2 2 4-5" />
+            </svg>
+            Your records stay isolated to your account.
+          </div>
         </div>
-        <figure>
-          <svg
-            viewBox="0 0 500 475"
-            role="img"
-            aria-label="An illustrated forest-green ledger and itemised receipt in front of a setting sun"
-          >
-            <defs>
-              <pattern
-                id="rule"
-                width="10"
-                height="8"
-                patternUnits="userSpaceOnUse"
-              >
-                <path d="M0 0h10" stroke="#ecd9a5" />
-              </pattern>
-            </defs>
-            <circle cx="285" cy="198" r="186" fill="#c45c35" />
-            <circle cx="285" cy="198" r="186" fill="url(#rule)" />
-            <g transform="rotate(-12 200 250)">
-              <rect
-                x="52"
-                y="88"
-                width="258"
-                height="338"
-                rx="9"
-                fill="#122f27"
-              />
-              <rect
-                x="53"
-                y="78"
-                width="255"
-                height="334"
-                rx="8"
-                fill="#18523f"
-              />
-              <path
-                stroke="#dfc692"
-                fill="none"
-                d="M81 78v334M94 92h199v305H94zM115 210h157M115 215h157"
-              />
-              <text
-                x="114"
-                y="188"
-                font-family="Georgia"
-                font-size="42"
-                fill="#f1dab0"
-              >
-                Ledger
-              </text>
-            </g>
-            <g transform="rotate(10 350 280)">
-              <path
-                fill="#fffaf0"
-                stroke="#573d2c"
-                d="M253 160h190v259l-19-10-19 10-19-10-19 10-19-10-19 10-19-10-19 10-19-10-19 10Z"
-              />
-              <path
-                stroke="#876951"
-                stroke-dasharray="4 3"
-                d="M272 214h152M272 350h152"
-              />
-              <g font-family="monospace" font-size="16" fill="#293d33">
-                <text x="273" y="198">MONTHLY REPORT</text>
-                <text x="273" y="253">Groceries</text>
-                <text x="273" y="289">Transport</text>
-                <text x="273" y="325">Bills</text>
-                <text x="273" y="384">CSV / PDF</text>
-              </g>
-              <path
-                stroke="#a14426"
-                stroke-width="3"
-                fill="none"
-                d="M398 247l6 6 13-16m-19 52 6 6 13-16m-19 48 6 6 13-16"
-              />
-            </g>
-          </svg>
+
+        <figure class="preview-shell">
+          <div class="preview-bar">
+            <span class="preview-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="preview-address"></span>
+          </div>
+          <img
+            src="assets/dashboard-preview-v2.1.png"
+            width="1360"
+            height="900"
+            alt="Expense Tracker dashboard showing a monthly review and transaction ledger"
+          />
+          <figcaption class="preview-float">
+            <strong>Original currency</strong>
+            <span>Every purchase keeps its recorded amount and rate.</span>
+          </figcaption>
         </figure>
       </section>
-      <section id="inside">
-        <small>Inside the ledger</small>
-        <div class="columns">
-          <article>
-            <small>01</small>
-            <h2>Keep the receipt</h2>
+
+      <section id="inside" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>One workspace for the whole month.</h2>
             <p>
-              Record what you paid in USD, INR, JPY, CAD, AUD, GBP or EUR.
-              Inspect the exchange rate on each new entry.
+              Record purchases, review the month and prepare reports without
+              losing the details that make the numbers accurate.
             </p>
-          </article>
-          <article>
-            <small>02</small>
-            <h2>Plan the month</h2>
-            <p>
-              Preview repeat bills before posting them. Set spending limits by
-              category and see a warning at 80%.
-            </p>
-          </article>
-          <article>
-            <small>03</small>
-            <h2>Close the books</h2>
-            <p>
-              Filter by date and category, then check the same itemised totals
-              in your ledger, CSV and printable PDF.
-            </p>
-          </article>
+          </div>
+
+          <div class="feature-layout">
+            <figure class="feature-visual">
+              <img
+                src="assets/dashboard-preview-v2.1.png"
+                width="1360"
+                height="900"
+                loading="lazy"
+                alt="Expense Tracker dashboard with financial summaries and ledger"
+              />
+            </figure>
+            <div class="feature-list">
+              <article class="feature-item">
+                <h3>Keep the original purchase</h3>
+                <p>
+                  Store the exact currency, units and exchange basis from the
+                  moment you add it.
+                </p>
+              </article>
+              <article class="feature-item">
+                <h3>Plan with category budgets</h3>
+                <p>
+                  Track overall and category limits independently, with clear
+                  threshold warnings.
+                </p>
+              </article>
+              <article class="feature-item">
+                <h3>Review repeat expenses</h3>
+                <p>
+                  Preview and post recurring purchases with duplicate protection.
+                </p>
+              </article>
+              <article class="feature-item">
+                <h3>Export the same totals</h3>
+                <p>
+                  Use one report table for dashboard totals, CSV and printable PDF.
+                </p>
+              </article>
+            </div>
+          </div>
         </div>
       </section>
-      <section id="faq">
-        <h2>Before you start</h2>
-        <details open>
-          <summary>Who can read my entries?</summary>
-          Firebase Authentication identifies your account. Firestore rules
-          restrict client access to your own ledger. Exported files stay under
-          your control.
-        </details>
-        <details>
-          <summary>Do I need to connect a bank?</summary>
-          No. You enter purchases yourself. No bank login is required.
-        </details>
-        <details>
-          <summary>Why might a converted total change?</summary>
-          Foreign amounts use the current reporting rate. New purchases keep
-          their recorded amount and rate. Older USD-only entries are labelled
-          separately.
-        </details>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Built around real financial work.</h2>
+            <p>
+              The interface stays quiet where the numbers matter and gives each
+              action a clear place.
+            </p>
+          </div>
+          <div class="capability-grid">
+            <article class="capability">
+              <span class="capability-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M4 19V9M10 19V5M16 19v-7M22 19V3" />
+                </svg>
+              </span>
+              <div>
+                <h3>Clear spending views</h3>
+                <p>Monthly totals, category distribution and range filters stay connected.</p>
+              </div>
+            </article>
+            <article class="capability">
+              <span class="capability-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" />
+                </svg>
+              </span>
+              <div>
+                <h3>Accurate reports</h3>
+                <p>Preview selected entries before downloading CSV or printing PDF.</p>
+              </div>
+            </article>
+            <article class="capability">
+              <span class="capability-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M12 3l7 3v5c0 4.5-2.8 8-7 10-4.2-2-7-5.5-7-10V6z" />
+                  <path d="M9 12l2 2 4-5" />
+                </svg>
+              </span>
+              <div>
+                <h3>Private by default</h3>
+                <p>Firebase Authentication and owner-scoped Firestore rules isolate data.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="section">
+        <div class="container faq-layout">
+          <h2>Before you start</h2>
+          <div class="faq-list">
+            <details open>
+              <summary>Who can read my entries?</summary>
+              <p>
+                Firebase Authentication identifies your account. Firestore rules
+                restrict client access to your own records.
+              </p>
+            </details>
+            <details>
+              <summary>Do I need to connect a bank?</summary>
+              <p>No. You enter purchases yourself. No bank login is required.</p>
+            </details>
+            <details>
+              <summary>Why might a converted total change?</summary>
+              <p>
+                Foreign amounts use the current reporting rate. New purchases
+                keep their recorded amount and rate.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-band">
+        <div class="container">
+          <div>
+            <h2>Start with your next purchase.</h2>
+            <p>Create a private ledger and keep the details that make the month clear.</p>
+          </div>
+          <a class="button" href="signup.html">Create your ledger</a>
+        </div>
       </section>
     </main>
-    <footer>
-      <a class="brand" href="index.html"
-        ><img width="32" height="36" src="assets/folio.svg" alt="" />Expense
-        Tracker</a
-      ><a href="signup.html">Get started ↗</a>
+
+    <footer class="site-footer">
+      <div class="container">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M5 5h14v14H5zM8 9h8M8 13h5M8 17h3" />
+            </svg>
+          </span>
+          Expense Tracker
+        </a>
+        <div class="footer-links">
+          <a href="login.html">Sign in</a>
+          <a href="signup.html">Create account</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
     </footer>
   </body>
 </html>

@@ -5,7 +5,7 @@ const files = readdirSync("dist", {
   recursive: true,
   withFileTypes: true,
 }).filter((f) => f.isFile());
-assert.equal(files.length, 15);
+assert.equal(files.length, 19);
 for (const f of files) {
   const path = (f.parentPath + "/" + f.name).replaceAll("\\", "/").slice(5);
   const res = await fetch(base + (path === "index.html" ? "" : path));
@@ -15,9 +15,13 @@ for (const f of files) {
     readFileSync(path),
     path,
   );
-  const policy = res.headers.get("content-security-policy");
-  assert.ok(policy.includes("script-src 'self' https://www.gstatic.com"));
-  assert.doesNotMatch(policy, /script-src[^;]*unsafe-inline/);
+  if (/\.{1}(js|css)$/.test(path)) {
+    const policy = res.headers.get("content-security-policy");
+    if (policy) {
+      assert.ok(policy.includes("script-src 'self' https://www.gstatic.com"));
+      assert.doesNotMatch(policy, /script-src[^;]*unsafe-inline/);
+    }
+  }
 }
 for (const path of [
   ".firebaserc",

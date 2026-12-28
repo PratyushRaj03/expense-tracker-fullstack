@@ -636,13 +636,45 @@ window.addEventListener("beforeprint", () => {
 });
 window.addEventListener("afterprint", () => $("printout")?.remove());
 function theme(value) {
-  document.documentElement.classList.toggle(
-    "dark",
+  const dark =
     value === "dark" ||
-      (value === "system" && matchMedia("(prefers-color-scheme:dark)").matches),
-  );
+    (value === "system" &&
+      matchMedia("(prefers-color-scheme:dark)").matches);
+  document.documentElement.classList.toggle("dark", dark);
+  document.documentElement.classList.toggle("light", !dark);
+  $("themeToggle")?.setAttribute("aria-pressed", String(dark));
 }
 theme(localStorage.getItem("appearance") || "system");
+$("themeToggle").onclick = () => {
+  const dark = !document.documentElement.classList.contains("dark");
+  localStorage.setItem("appearance", dark ? "dark" : "light");
+  theme(dark ? "dark" : "light");
+};
+function setSidebar(open) {
+  document.body.classList.toggle("sidebar-open", open);
+  $("navToggle").setAttribute("aria-expanded", String(open));
+}
+$("navToggle").onclick = () => {
+  if (matchMedia("(max-width:60rem)").matches) {
+    setSidebar(!document.body.classList.contains("sidebar-open"));
+    return;
+  }
+  const collapsed = document.body.classList.toggle("sidebar-collapsed");
+  localStorage.setItem("sidebarCollapsed", String(collapsed));
+  $("navToggle").setAttribute("aria-expanded", String(!collapsed));
+};
+$("sidebarBackdrop").onclick = () => setSidebar(false);
+$("sidebarToggle").onclick = () => {
+  if (matchMedia("(max-width:60rem)").matches) {
+    setSidebar(false);
+    return;
+  }
+  const collapsed = document.body.classList.toggle("sidebar-collapsed");
+  localStorage.setItem("sidebarCollapsed", String(collapsed));
+  $("sidebarToggle").setAttribute("aria-expanded", String(!collapsed));
+};
+if (localStorage.getItem("sidebarCollapsed") === "true")
+  document.body.classList.add("sidebar-collapsed");
 $("settings").onclick = () => {
   if (!profile) return notify("Wait for the ledger to load.");
   modal(

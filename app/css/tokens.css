@@ -1,0 +1,97 @@
+/* Hallmark · premium finance redesign · genre modern-minimal · modes light+dark */
+:root {
+  --font-sans: "Manrope", "Segoe UI", sans-serif;
+  --font-numeric: "Manrope", "Segoe UI", sans-serif;
+  --color-paper: oklch(97% 0.008 72);
+  --color-paper-2: oklch(94% 0.012 72);
+  --color-paper-3: oklch(91% 0.016 72);
+  --color-ink: oklch(22% 0.018 170);
+  --color-ink-2: oklch(34% 0.015 170);
+  --color-muted: oklch(45% 0.012 170);
+  --color-rule: oklch(82% 0.012 170);
+  --color-accent: oklch(48% 0.15 164);
+  --color-accent-hover: oklch(42% 0.16 164);
+  --color-accent-ink: oklch(98% 0.008 72);
+  --color-deep: oklch(24% 0.035 170);
+  --color-deep-ink: oklch(97% 0.008 72);
+  --color-warm: oklch(62% 0.16 52);
+  --color-warm-ink: oklch(24% 0.045 52);
+  --color-success: oklch(52% 0.13 154);
+  --color-danger: oklch(50% 0.16 30);
+  --color-focus: oklch(52% 0.18 164);
+  --color-backdrop: oklch(15% 0.012 170 / 0.64);
+  --color-backdrop-soft: oklch(15% 0.012 170 / 0.46);
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --shadow-soft: 0 18px 50px oklch(22% 0.018 170 / 0.08);
+  --shadow-control: 0 4px 16px oklch(22% 0.018 170 / 0.07);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --container: 1320px;
+  --gutter: 64px;
+  --sidebar: 272px;
+  --sidebar-collapsed: 84px;
+}
+
+:root.dark {
+  --color-paper: oklch(15% 0.012 170);
+  --color-paper-2: oklch(18% 0.014 170);
+  --color-paper-3: oklch(22% 0.016 170);
+  --color-ink: oklch(94% 0.012 72);
+  --color-ink-2: oklch(82% 0.012 72);
+  --color-muted: oklch(72% 0.012 170);
+  --color-rule: oklch(31% 0.014 170);
+  --color-accent: oklch(66% 0.13 164);
+  --color-accent-hover: oklch(72% 0.14 164);
+  --color-accent-ink: oklch(18% 0.012 170);
+  --color-deep: oklch(22% 0.035 170);
+  --color-deep-ink: oklch(94% 0.012 72);
+  --color-warm: oklch(72% 0.14 52);
+  --color-warm-ink: oklch(18% 0.02 52);
+  --color-success: oklch(70% 0.12 154);
+  --color-danger: oklch(68% 0.15 30);
+  --color-focus: oklch(72% 0.16 164);
+  --color-backdrop: oklch(8% 0.012 170 / 0.68);
+  --color-backdrop-soft: oklch(8% 0.012 170 / 0.50);
+  --shadow-soft: 0 18px 50px oklch(8% 0.012 170 / 0.28);
+  --shadow-control: 0 4px 16px oklch(8% 0.012 170 / 0.22);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.dark):not(.light) {
+    --color-paper: oklch(15% 0.012 170);
+    --color-paper-2: oklch(18% 0.014 170);
+    --color-paper-3: oklch(22% 0.016 170);
+    --color-ink: oklch(94% 0.012 72);
+    --color-ink-2: oklch(82% 0.012 72);
+    --color-muted: oklch(72% 0.012 170);
+    --color-rule: oklch(31% 0.014 170);
+    --color-accent: oklch(66% 0.13 164);
+    --color-accent-hover: oklch(72% 0.14 164);
+    --color-accent-ink: oklch(18% 0.012 170);
+    --color-warm: oklch(72% 0.14 52);
+    --color-warm-ink: oklch(18% 0.02 52);
+    --color-success: oklch(70% 0.12 154);
+    --color-danger: oklch(68% 0.15 30);
+    --color-focus: oklch(72% 0.16 164);
+    --shadow-soft: 0 18px 50px oklch(8% 0.012 170 / 0.28);
+    --shadow-control: 0 4px 16px oklch(8% 0.012 170 / 0.22);
+    color-scheme: dark;
+  }
+}

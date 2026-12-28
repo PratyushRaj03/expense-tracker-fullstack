@@ -66,3 +66,16 @@ matching, and injects only six public web fields.
 See [architecture](../docs/ARCHITECTURE.md),
 [deployment and rollback](../docs/DEPLOYMENT_AND_ROLLBACK.md), and
 [verification evidence](../docs/V2_VERIFICATION.md).
+
+## v2.1 premium redesign
+
+The v2.1 branch replaces the v2.0 interface without changing financial or
+backend behavior. It adds a new semantic design system, responsive sidebar,
+mobile navigation, glass controls, chart and summary layouts, account screens,
+dialogs, loading states and 404 presentation.
+
+The staging preview is:
+
+https://expense-v2-stage-20261228.web.app/
+
+No production deployment is included in this branch.
