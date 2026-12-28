@@ -59,3 +59,17 @@ No bulk write is needed. Existing USD records are read in place. Corrections and
 Unpublished candidate archive from `git archive --format=zip --output=expense-v2-13557c5.zip 13557c5 app` has SHA256 `fcdb3cbce1cf6007173453efb37b78ba0483f3f3ed1f5a113305e09ab7f4523e`. Recalculate against the approved release commit before publishing.
 
 The documented npm run test:emulators command also passed from cold start with the default demo ports, including 45 rules checks and the full browser run. The emulators exited after testing.
+
+## Release verification update · 0a73edb
+
+The owner authorized merge and deployment conditional on passing mandatory checks. The following results apply to the feature branch and the disposable Firebase emulator project.
+
+- [x] Confirmed the complete allowlisted Hosting output, including the redesigned root, account routes, dashboard, 404, styles and application modules. Compared all 15 responses byte for byte and verified 9 denied development paths. The previous root-based Hosting emulator exposed development files. The new build isolates them and tightens script CSP.
+- [x] Verified the deployment hook refuses missing or mismatched project settings using synthetic configuration. The generated client contains only six public web fields. The tracked source retains placeholders.
+- [x] Verified the 45 Firestore rule checks and authenticated Chrome regression, CSV and four-page PDF checks on the isolated bundle.
+- [x] Chrome, Firefox and Windows WebKit passed the live provider checks with INR and JPY, preservation of the original quote across edits and refresh, provider failure, offline retry, guest redirect, keyboard focus return, reduced motion, 200% CSS zoom and axe. Chrome used Los Angeles time and Firefox and WebKit used Kolkata time. WebKit needed long polling against the local Java emulator. This result does not establish native iOS Safari behavior.
+- [x] Two tabs submitting the same occurrence produced one expense and one stale-schedule warning. The local 2,504-entry run verified pagination, range filtering and the browser accessibility tree. Imported legacy entries and long reports are covered by the Chrome regression.
+- [ ] Remote Firebase access remains blocked. The authenticated CLI account lists only an unrelated project. Production Hosting returned HTTP 403. No staging configuration or repository deployment environment was available. No unrelated project was used.
+- [ ] Pending remote staging with two real isolated accounts, reset email delivery, native iOS Safari and screen-reader checks, backup and rollback rehearsal, monitoring, and final production verification. MarketFlow private access is still unavailable. Keep PR #2 and issue #1 open until the release conditions are met.
+
+The 13557c5 checksum above is historical. Generate the publication archive from the approved merge commit. No production configuration or customer records were copied into the candidate.

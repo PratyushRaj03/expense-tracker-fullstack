@@ -83,3 +83,8 @@ Interaction reference: https://marketflow-india.vercel.app/ — automated inspec
 - 3118dfc replaced all screens, connected single-snapshot calculations, category limits, posting and preview flows, and added browser coverage.
 - 13557c5 covered date repair, additive legacy handling, accessible consent, paging, multi-page printing, smoke scripts and screenshots. Six finance, 27 utility and 45 rules checks passed. Emulator-backed Chrome and axe checks passed, including report equality and 55 printed entries.
 - [Verification, route inventory, screenshots, staging checks and rollback](V2_VERIFICATION.md) · [Setup and usage](../app/README.md). The public MarketFlow account screen was visible. Authenticated review remains unavailable. Broader device checks, separate staging and explicit approval remain open. No merge or production deployment.
+
+### Release candidate verification
+
+- 0a73edb isolated the public Hosting files and fixed offline reads, failed refresh feedback and post-edit focus. Live exchange rates, concurrent posting, 2,504 entries, Chrome, Firefox and Windows WebKit passed with demo Firebase services. See [the release evidence](V2_VERIFICATION.md#release-verification-update--0a73edb).
+- Conditional owner authorization received. Firebase production access returned HTTP 403 and staging was unavailable. The remote gates, native assistive technology checks, merge, publication and live verification remain open.
