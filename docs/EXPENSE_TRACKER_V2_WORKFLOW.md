@@ -9,7 +9,7 @@ https://expense-tracker-app-fb8cc.web.app/
 
 Latest release:
 
-https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/tag/v2.0.1
+https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/tag/v2.1.0
 
 ## Implemented
 
@@ -95,8 +95,8 @@ mailbox access.
 
 ## v2.1 premium redesign · 2026-12-28
 
-Status: **IMPLEMENTED ON FEATURE BRANCH · STAGING PREVIEW READY · OWNER
-APPROVAL PENDING**.
+Status: **IMPLEMENTED · APPROVED · DEPLOYED TO PRODUCTION · RELEASE
+PENDING**.
 
 ### Implemented
 
@@ -125,6 +125,11 @@ APPROVAL PENDING**.
 - Responsive QA passed at 360, 390, 430, 768, 1024 and 1440 px.
 - CSV/PDF reconciliation and 2,504-entry browser coverage passed.
 - Light and dark desktop/mobile screenshots captured.
+- Production landing, authentication, CRUD, budgets, recurring expenses,
+  currency conversion, CSV/PDF, reset and Axe smoke passed.
+- Staging and production design files matched byte-for-byte.
+- Production Firestore rules matched repository source.
+- A verified v2.0.1 Hosting rollback channel was retained.
 
 ### Staging preview
 
@@ -136,8 +141,11 @@ Preview URL:
 
 https://expense-v2-stage-20261228.web.app/
 
-No production deployment is part of this branch. The existing production
-deployment remains unchanged until the owner approves the v2.1 design.
+The approved v2.1 design was deployed to the existing production URL:
+
+https://expense-tracker-app-fb8cc.web.app/
+
+No Firestore rule change was required.
 
 ### Remaining manual checks
 

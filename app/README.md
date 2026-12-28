@@ -78,4 +78,6 @@ The staging preview is:
 
 https://expense-v2-stage-20261228.web.app/
 
-No production deployment is included in this branch.
+The approved v2.1 design is deployed to the existing production URL:
+
+https://expense-tracker-app-fb8cc.web.app/
