@@ -1,6 +1,6 @@
-> **V2 development branch** · [Application and setup](app/README.md) · [Verification and screenshots](docs/V2_VERIFICATION.md) · [Workflow](docs/EXPENSE_TRACKER_V2_WORKFLOW.md) · [Draft PR #2](https://github.com/PratyushRaj03/expense-tracker-fullstack/pull/2)
+> **v2.0.0 released** · [Application and setup](app/README.md) · [Verification and screenshots](docs/V2_VERIFICATION.md) · [Workflow](docs/EXPENSE_TRACKER_V2_WORKFLOW.md) · [Release notes](https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/tag/v2.0.0)
 >
-> The showcase and live link below describe v1. V2 is under review and runs from the app directory.
+> The redesigned application is live at the official URL below. The root showcase remains available for v1 history.
 
 <p align="center">
   <img src="./assets/logo.svg" alt="Expense Tracker Logo" width="88" height="88" />
@@ -17,11 +17,11 @@
 </p>
 
 <p align="center">
-  <a href="https://expense-tracker-app-fb8cc.web.app/"><strong>Official Website</strong></a>
+  <a href="https://expense-tracker-app-fb8cc.web.app/"><strong>Official Website (v2.0.0)</strong></a>
   &nbsp;&middot;&nbsp;
-  <a href="https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/download/v1.0.0/expense-tracker-fullstack-source-v1.0.0.zip"><strong>Download Source Code (v1.0.0)</strong></a>
+  <a href="https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/download/v2.0.0/expense-tracker-fullstack-v2.0.0.zip"><strong>Download Source Code (v2.0.0)</strong></a>
   &nbsp;&middot;&nbsp;
-  <a href="https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/tag/v1.0.0"><strong>Release Notes</strong></a>
+  <a href="https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/tag/v2.0.0"><strong>Release Notes</strong></a>
 </p>
 
 ---
