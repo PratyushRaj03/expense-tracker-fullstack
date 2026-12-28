@@ -1,3 +1,7 @@
+> **V2 development branch** · [Application and setup](app/README.md) · [Verification and screenshots](docs/V2_VERIFICATION.md) · [Workflow](docs/EXPENSE_TRACKER_V2_WORKFLOW.md) · [Draft PR #2](https://github.com/PratyushRaj03/expense-tracker-fullstack/pull/2)
+>
+> The showcase and live link below describe v1. V2 is under review and runs from the app directory.
+
 <p align="center">
   <img src="./assets/logo.svg" alt="Expense Tracker Logo" width="88" height="88" />
 </p>
