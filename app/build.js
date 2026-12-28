@@ -17,6 +17,7 @@ const files = [
   "css/style.css",
   "css/dashboard.css",
   "assets/folio.svg",
+  "assets/og-image.png",
   "js/access.js",
   "js/auth-errors.js",
   "js/security-utils.js",
