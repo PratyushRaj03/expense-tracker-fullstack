@@ -10,3 +10,9 @@ dist/
 .vercel/
 *.log
 *.zip
+
+# Firebase exports and local configuration
+*auth*.json
+*service-account*.json
+*credentials*.json
+*web-config*.json

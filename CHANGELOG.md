@@ -1,21 +1,37 @@
 # Changelog
 
-## V2 · Unreleased · #1
+## v2.0.1 — 2026-12-28
 
-- Separate public landing, account pages and accessible editorial dashboard.
-- Strict local calendar handling, immutable original amounts, explicit corrections, recorded quotes and safe legacy reporting.
-- Single-read ledger summaries, category budgets, reviewed recurring entries, CSV and printable PDF previews.
-- Owner-isolated rules, automated finance, browser, accessibility and emulator coverage. See [verification](docs/V2_VERIFICATION.md) for open release gates.
+- Added the missing Open Graph image metadata to the public landing page.
+- Added a 1200×630 social preview image to the allowlisted Hosting bundle.
+- Verified the patch in isolated staging and production at 360, 390, 768 and
+  1366 px with no Axe violations, console errors or broken same-origin links.
+
+## v2.0.0 — 2026-12-28
+
+- Replaced the public showcase with a separate landing, account and dashboard
+  experience.
+- Added strict civil-date parsing and integer minor-unit money handling.
+- Preserved original currencies, exchange bases, quotes and explicit corrections.
+- Added shared ledger, dashboard, CSV and printable PDF calculations.
+- Added category budgets, recurring expense schedules and idempotent posting.
+- Added date repair, search, paging, undo and accessible native dialogs.
+- Added owner-scoped Firestore schema validation and an isolated 15-file
+  Hosting bundle.
+- Added automated finance, security utility, rules, browser and accessibility
+  coverage.
+- Deployed to the existing production URL and published the v2.0.0 source
+  archive.
 
 ## v1.0.0 — 2026-12-24
 
-- Initial public release of **Expense Tracker** packaged as a clean, sanitized source archive (`expense-tracker-fullstack-source-v1.0.0.zip`).
-- Added custom SVG brand logo (`assets/logo.svg`) and favicon across all pages (login, signup, forgot password, dashboard, and 404).
-- Full-stack personal finance tracker featuring Firebase Authentication (Email/Password + password reset), Cloud Firestore CRUD, and Firebase Hosting deployment.
-- Futuristic Quantum Fintech design system with Dark / Light mode toggle, responsive layout, and interactive Chart.js visualizations (category breakdown and monthly spending trends).
-- Real-time multi-currency conversion (`USD`, `INR`, `EUR`, `GBP`, `JPY`, `CAD`, `AUD`) powered by live exchange rates with instant baseline fallback across budgets, stats, ledger, charts, forms, and exports.
-- Monthly budget tracking with live utilization bar and tiered warning thresholds (`80%` caution, `100%` limit reached, `110%+` exceeded).
-- CSV and PDF report exports via `jsPDF` and `jspdf-autotable` with UTF-8 BOM encoding and formula-injection sanitization.
-- Hardened Firestore and Storage security rules enforcing strict per-user UID isolation, schema validation, and default-deny policies, backed by unit test suites (`tests/security-rules.test.js` and `tests/security-utils.test.js`).
-- Client-side security utilities (`js/security-utils.js`) for XSS escaping, CSV sanitization, password-strength enforcement, and progressive brute-force / reset rate limiting, plus strict CSP and anti-cache hosting headers.
-- Sanitized `js/firebase-config.js`, `js/firebase-config.example.js`, `.firebaserc`, and `.firebaserc.example` templates with zero live API keys, tokens, or project credentials included.
+- Published the sanitized v1 source archive and initial Firebase application.
+- Added Email/Password authentication, password reset and per-user Firestore
+  CRUD.
+- Added the original Quantum Fintech interface, light/dark theme, currency
+  conversion, charts, monthly budget, CSV and PDF exports.
+- Added custom SVG branding, favicon, CSP, HSTS and anti-cache headers.
+- Added security utility and Firestore rules test suites.
+
+The v1.0.0 release is preserved for historical reference. The current v2
+application supersedes its interface and accounting behavior.

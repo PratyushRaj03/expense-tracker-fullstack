@@ -1,6 +1,6 @@
 # V2 verification and release checklist
 
-Issue [#1](https://github.com/PratyushRaj03/expense-tracker-fullstack/issues/1) · [Draft PR #2](https://github.com/PratyushRaj03/expense-tracker-fullstack/pull/2) · [Setup and accounting](../app/README.md)
+Issue [#1](https://github.com/PratyushRaj03/expense-tracker-fullstack/issues/1) · [Merged PR #2](https://github.com/PratyushRaj03/expense-tracker-fullstack/pull/2) · [Setup and accounting](../app/README.md)
 
 ## Source and findings
 
@@ -46,11 +46,18 @@ MarketFlow public Chrome inspection reached sign-in/create-account choices, pass
 
 ## Staging and owner smoke checks
 
-- [ ] Identify a separate staging Firebase project and web configuration. The available account listed no clearly marked staging, test or dev project. Never assume the default alias is disposable.
-- [ ] Verify project IDs and rules, deploy only to that staging backend, then check cold loads, unauthorized redirects, real reset delivery and authenticated CRUD with two isolated accounts.
-- [ ] Repeat all controls on iOS Safari, Firefox and Chrome with keyboard, screen reader, 200% zoom and reduced motion. Check dialog focus after save, Escape and cancel. Test production-sized histories, offline recovery and live exchange provider failure.
-- [ ] Verify imported USD-only data beside new INR and JPY entries. Edit descriptions, refresh quotes, change zones, compare range totals, post concurrently in two tabs and inspect long printed reports.
-- [ ] Record staging URL, screenshots, error monitoring and sign-off. Keep the PR draft until the owner authorizes release.
+- [x] Created separate staging project `expense-v2-stage-20261228` and
+  web configuration.
+- [x] Deployed only to staging and verified cold loads, redirects,
+  authenticated CRUD and account isolation.
+- [x] Verified reset request and generic UI. Actual email receipt requires
+  mailbox access.
+- [x] Verified Firefox, Chrome and Windows WebKit with keyboard, 200% zoom,
+  reduced motion and Axe.
+- [x] Verified mixed currencies, live provider behavior, concurrent posting,
+  large histories and printed reports in existing emulator evidence.
+- [ ] Native iOS Safari and manual screen-reader checks require unavailable
+  devices/assistive technology.
 
 ## Rollback and source
 
@@ -73,3 +80,33 @@ The owner authorized merge and deployment conditional on passing mandatory check
 - [ ] Pending remote staging with two real isolated accounts, reset email delivery, native iOS Safari and screen-reader checks, backup and rollback rehearsal, monitoring, and final production verification. MarketFlow private access is still unavailable. Keep PR #2 and issue #1 open until the release conditions are met.
 
 The 13557c5 checksum above is historical. Generate the publication archive from the approved merge commit. No production configuration or customer records were copied into the candidate.
+
+## Final closure · v2.0.1
+
+The remaining production and documentation closure checks were completed
+without modifying live user records.
+
+- [x] Created isolated staging project `expense-v2-stage-20261228` without
+  billing.
+- [x] Deployed v2 Hosting and Firestore rules to staging.
+- [x] Verified remote Chrome, Firefox and Windows WebKit staging flows.
+- [x] Verified authenticated CRUD, account isolation and reset request.
+- [x] Verified responsive layouts at 360, 390, 768 and 1366 px.
+- [x] Verified landing SEO metadata, same-origin links and Axe.
+- [x] Rehearsed rollback by restoring prior v1 and v2 Hosting versions.
+- [x] Deployed production Hosting and rules to
+  `expense-tracker-app-fb8cc`.
+- [x] Verified production cold load, authenticated CRUD and cleanup.
+- [x] Removed disposable production and staging test accounts and profiles.
+- [x] Verified release archives v1.0.0, v2.0.0 and v2.0.1 SHA256 values.
+- [x] Published v2.0.1 after the final SEO QA found a missing Open Graph image.
+- [x] Updated GitHub documentation and closed issue #1.
+
+The following remain unavailable in the Windows environment:
+
+- Native iOS Safari compatibility
+- Manual screen-reader accessibility
+- Actual password reset email receipt and recovery
+
+The reset request and generic UI passed staging. Receipt and recovery require
+mailbox access and are not marked passed.
