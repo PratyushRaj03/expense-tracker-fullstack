@@ -5,124 +5,187 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Your ledger · Expense Tracker</title>
     <link rel="icon" href="assets/folio.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/dashboard.css" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header>
-      <a class="brand" href="index.html"
-        ><img width="32" height="36" src="assets/folio.svg" alt="" />Expense
-        Tracker</a
-      >
-      <nav>
-        <a href="#ledger">Ledger</a><a href="#plan">Budgets</a
-        ><a href="#repeat">Recurring</a
-        ><button class="plain" id="settings">Settings</button
-        ><button class="plain" id="logout">Sign out</button>
-      </nav>
-    </header>
-    <main id="main">
-      <p id="loading" role="status">Opening your ledger…</p>
-      <div id="workspace" hidden>
-        <div id="repair" role="alert" hidden></div>
-        <section class="overview">
-          <div class="row">
-            <div>
-              <small id="period"></small>
-              <h1>Monthly review</h1>
-            </div>
-            <button id="add" aria-keyshortcuts="Alt+N" title="Alt + N">
-              ＋ Add expense
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Expense Tracker navigation">
+        <div class="sidebar-head">
+          <a class="brand" href="index.html" aria-label="Expense Tracker home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 5h14v14H5zM8 9h8M8 13h5M8 17h3" /></svg>
+            </span>
+            <span class="brand-text">Expense Tracker</span>
+          </a>
+          <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Collapse navigation" aria-expanded="true">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14" /></svg>
+          </button>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="#overview" aria-current="page">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z" /></svg>
+            <span>Overview</span>
+          </a>
+          <a href="#ledger">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" /></svg>
+            <span>Ledger</span>
+          </a>
+          <a href="#plan">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19V3" /></svg>
+            <span>Budgets</span>
+          </a>
+          <a href="#repeat">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v8h-8" /></svg>
+            <span>Recurring</span>
+          </a>
+        </nav>
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-account">
+          <button id="settings" type="button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM19 12l2-1-2-3-2 1-2-1V6h-3l-1 2-2 1-2-1-2 3 2 1v2l-2 1 2 3 2-1 2 1v2h3l1-2 2-1 2 1 2-3-2-1z" /></svg>
+            <span>Settings</span>
+          </button>
+          <button id="logout" type="button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H5v14h5M14 8l4 4-4 4M18 12H9" /></svg>
+            <span>Sign out</span>
+          </button>
+        </div>
+      </aside>
+      <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation"></button>
+
+      <main id="main" class="app-main">
+        <p id="loading" role="status">Opening your ledger…</p>
+        <div id="workspace" class="workspace" hidden>
+          <div id="repair" role="alert" hidden></div>
+          <header class="topbar">
+            <button class="topbar-menu" id="navToggle" type="button" aria-label="Open navigation">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14" /></svg>
             </button>
-          </div>
-          <div class="pair">
-            <div>
-              <p>Spent this calendar month</p>
-              <div class="sum" id="spent"></div>
-              <p id="remaining"></p>
-              <div id="warnings" role="status"></div>
+            <div class="topbar-title">
+              <h1>Personal finance workspace</h1>
+              <span id="period"></span>
             </div>
-            <div>
-              <small>By category</small>
-              <div id="breakdown"></div>
+            <div class="topbar-actions">
+              <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle appearance" aria-pressed="false">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z" /></svg>
+              </button>
+              <button class="button" id="add" type="button" aria-keyshortcuts="Alt+N" title="Alt + N">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                Add expense
+              </button>
             </div>
-          </div>
-          <p id="basis"></p>
-          <p id="start" hidden>
-            Start with your first purchase. Then set a monthly limit under
-            <a href="#plan">Budgets</a>.
-          </p>
-        </section>
-        <section id="ledger">
-          <div class="row">
-            <h2>Ledger</h2>
-            <button id="preview">Preview report ↗</button>
-          </div>
-          <div class="actions" id="periods">
-            <button data-range="all">All dates</button
-            ><button data-range="today">Today</button
-            ><button data-range="week">Last 7 days</button
-            ><button data-range="month">This month</button>
-          </div>
-          <form id="filters">
-            <label
-              >Search<input
-                type="search"
-                id="search"
-                placeholder="Description" /></label
-            ><label>Category<select id="category"></select></label
-            ><label>From<input type="date" id="from" /></label
-            ><label>Through<input type="date" id="to" /></label
-            ><button class="plain" type="reset">Clear</button>
-          </form>
-          <div id="count" role="status"></div>
-          <div id="entries"></div>
-          <button class="plain" id="more">Show more</button>
-          <h2>Spending analysis</h2>
-          <p>
-            Based on the selected ledger entries. Choose a category to filter.
-          </p>
-          <div class="pair">
-            <div>
-              <h3>By category</h3>
-              <div id="groups"></div>
+          </header>
+
+          <section id="overview" class="workspace-section overview">
+            <div class="overview-grid">
+              <article class="spend-card">
+                <small>Spent this calendar month</small>
+                <div class="sum" id="spent"></div>
+                <p id="remaining"></p>
+                <div id="warnings" role="status"></div>
+              </article>
+              <article class="category-card">
+                <h2>By category</h2>
+                <div id="breakdown"></div>
+              </article>
             </div>
-            <div>
-              <h3>By month</h3>
-              <div id="months"></div>
+            <p id="basis"></p>
+            <p id="start" hidden>
+              Start with your first purchase. Then set a monthly limit under
+              <a href="#plan">Budgets</a>.
+            </p>
+          </section>
+
+          <section id="ledger" class="workspace-section">
+            <div class="workspace-section-head">
+              <div>
+                <h2>Ledger</h2>
+                <p>Search, filter and review the transactions included in your report.</p>
+              </div>
+              <button class="button secondary" id="preview" type="button">
+                Preview report
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h12v12M20 4L7 17M4 8v12h12" /></svg>
+              </button>
             </div>
-          </div>
-        </section>
-        <section id="plan">
-          <div class="row">
-            <h2>Monthly budgets</h2>
-            <button id="limit">Set limit</button>
-          </div>
-          <p>
-            Each category is tracked independently within the overall budget.
-            Warnings start at 80%.
-          </p>
-          <div id="limits"></div>
-        </section>
-        <section id="repeat">
-          <div class="row">
-            <h2>Recurring expenses</h2>
-            <button id="schedule">New schedule</button>
-          </div>
-          <p>
-            Review and post due entries here. Each occurrence uses its
-            template’s saved rate. Stopping a schedule keeps posted entries.
-          </p>
-          <div id="templates"></div>
-        </section>
-      </div>
-    </main>
+            <div class="ledger-panel">
+              <div class="ledger-toolbar">
+                <div class="period-tabs" id="periods" aria-label="Date range">
+                  <button type="button" data-range="all">All dates</button>
+                  <button type="button" data-range="today">Today</button>
+                  <button type="button" data-range="week">Last 7 days</button>
+                  <button type="button" data-range="month">This month</button>
+                </div>
+              </div>
+              <form id="filters" class="filter-form">
+                <label>Search<input type="search" id="search" placeholder="Description" /></label>
+                <label>Category<select id="category"></select></label>
+                <label>From<input type="date" id="from" /></label>
+                <label>Through<input type="date" id="to" /></label>
+                <button type="reset">Clear</button>
+              </form>
+              <div class="ledger-meta">
+                <div id="count" role="status"></div>
+                <span>Newest entries first</span>
+              </div>
+              <div id="entries"></div>
+              <button class="button secondary" id="more" type="button">Show more</button>
+            </div>
+
+            <div class="workspace-section-head" style="margin-top: var(--space-2xl)">
+              <div>
+                <h2>Spending analysis</h2>
+                <p>Based on the selected ledger entries.</p>
+              </div>
+            </div>
+            <div class="analysis-grid">
+              <article class="analysis-panel">
+                <h3>By category</h3>
+                <div id="groups"></div>
+              </article>
+              <article class="analysis-panel">
+                <h3>By month</h3>
+                <div id="months"></div>
+              </article>
+            </div>
+          </section>
+
+          <section id="plan" class="workspace-section">
+            <div class="workspace-section-head">
+              <div>
+                <h2>Monthly budgets</h2>
+                <p>Overall and category limits are tracked independently.</p>
+              </div>
+              <button class="button secondary" id="limit" type="button">Set limit</button>
+            </div>
+            <div id="limits"></div>
+          </section>
+
+          <section id="repeat" class="workspace-section">
+            <div class="workspace-section-head">
+              <div>
+                <h2>Recurring expenses</h2>
+                <p>Review due entries before posting. Each occurrence keeps its saved rate.</p>
+              </div>
+              <button class="button secondary" id="schedule" type="button">New schedule</button>
+            </div>
+            <div id="templates"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
     <div id="notice" role="status"></div>
     <dialog aria-labelledby="title">
-      <div class="row">
+      <div class="dialog-head">
         <h2 id="title"></h2>
-        <button id="close" class="plain">Close</button>
+        <button id="close" type="button" aria-label="Close dialog">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
       </div>
       <div id="content"></div>
       <output id="error" role="alert"></output>

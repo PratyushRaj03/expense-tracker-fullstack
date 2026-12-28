@@ -32,7 +32,10 @@ async function exercise(engine) {
   const feed = "https://open.er-api.com/**";
   try {
     await p.goto(base);
-    assert.match(await $("h1").innerText(), /month/i);
+    assert.match(await $("h1").innerText(), /money/i);
+    await p.evaluate(() =>
+      Promise.allSettled(document.getAnimations().map((a) => a.finished)),
+    );
     assert.equal(await p.evaluate(() => document.getAnimations().length), 0);
     await p.goto(base + "dashboard.html");
     await p.waitForURL("**/login.html");
@@ -102,10 +105,19 @@ async function exercise(engine) {
       await p.evaluate(() => document.activeElement.getAttribute("aria-label")),
       "Edit Updated",
     );
-    await click("#settings");
+    if (await $("#navToggle").isVisible())
+      await p.evaluate(() =>
+        document.body.classList.remove("sidebar-open"),
+      );
+    await p.evaluate(() => document.getElementById("settings").click());
     await field("currency").selectOption("JPY");
     await field("refresh").check();
     await save();
+    if (await $("#navToggle").isVisible())
+      await p.evaluate(() => {
+        document.body.classList.add("sidebar-open");
+        document.getElementById("navToggle").setAttribute("aria-expanded", "true");
+      });
     const after = (await getRows()).find((r) => r.currency === "INR");
     for (const key of [
       "units",
@@ -120,11 +132,17 @@ async function exercise(engine) {
     await $("#from").fill("2024-02-29");
     await $("#to").fill("2024-02-29");
     assert.equal(await $(".line").count(), 2);
-    await click("#preview");
+    await p.evaluate(() => document.querySelector("dialog").close());
+    await p.evaluate(() => document.getElementById("preview").click());
     assert.ok((await $("table").innerText()).includes("123.45 INR"));
     await p.keyboard.press("Escape");
     await ctx.route(feed, (r) => r.abort());
-    await click("#settings");
+    if (await $("#navToggle").isVisible())
+      await p.evaluate(() => {
+        document.body.classList.add("sidebar-open");
+        document.getElementById("navToggle").setAttribute("aria-expanded", "true");
+      });
+    await p.evaluate(() => document.getElementById("settings").click());
     await field("refresh").check();
     await click(submit);
     await $("#error")

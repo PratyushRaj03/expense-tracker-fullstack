@@ -3,45 +3,48 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Welcome back · Expense Tracker</title>
+    <title>Sign in · Expense Tracker</title>
     <link rel="icon" href="assets/folio.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/style.css" />
   </head>
-  <body>
+  <body class="auth-page">
     <a class="skip" href="#main">Skip to content</a>
-    <header>
-      <a class="brand" href="index.html"
-        ><img width="32" height="36" src="assets/folio.svg" alt="" />Expense
-        Tracker</a
-      >
-    </header>
-    <main id="main" class="access">
-      <small>Account access</small>
-      <h1>Welcome back</h1>
-      <form id="login">
-        <label
-          >Email<input
-            name="email"
-            type="email"
-            autocomplete="email"
-            required
-            maxlength="200" /></label
-        ><label
-          >Password<input
-            name="password"
-            type="password"
-            autocomplete="current-password"
-            required /></label
-        ><label><input type="checkbox" name="reveal" /> Show password</label
-        ><label
-          ><input type="checkbox" name="remember" /> Remember email on this
-          device</label
-        ><a href="forgot-password.html">Forgot password?</a
-        ><button disabled>Sign in</button
-        ><output role="status">Connecting to Firebase…</output>
-      </form>
-      <a href="signup.html">Create an account</a>
-      <script type="module" src="js/access.js"></script>
+    <main id="main" class="auth-main">
+      <section class="auth-panel">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 5h14v14H5zM8 9h8M8 13h5M8 17h3" /></svg>
+          </span>
+          Expense Tracker
+        </a>
+        <h1>Welcome back.</h1>
+        <p>Sign in to continue your private ledger.</p>
+        <form id="login">
+          <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200" /></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" required /></label>
+          <label class="checkbox"><input type="checkbox" name="reveal" /> Show password</label>
+          <label class="checkbox"><input type="checkbox" name="remember" /> Remember email on this device</label>
+          <a href="forgot-password.html">Forgot password?</a>
+          <button disabled>Sign in</button>
+          <output class="status" role="status">Connecting to Firebase…</output>
+        </form>
+        <a href="signup.html">Create an account</a>
+        <script type="module" src="js/access.js"></script>
+      </section>
     </main>
+    <aside class="auth-aside" aria-label="Expense Tracker overview">
+      <div class="auth-aside-copy">
+        <h2>One clear view of the month.</h2>
+        <p>Keep original currencies, category budgets and report totals together in one private workspace.</p>
+        <div class="mini-ledger" aria-hidden="true">
+          <div><span>Groceries</span><strong>INR 1,240</strong></div>
+          <div><span>Transport</span><strong>INR 680</strong></div>
+          <div><span>Monthly review</span><strong>INR 1,920</strong></div>
+        </div>
+      </div>
+    </aside>
   </body>
 </html>

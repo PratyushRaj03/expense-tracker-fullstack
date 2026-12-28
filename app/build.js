@@ -14,9 +14,12 @@ const files = [
   "login.html",
   "signup.html",
   "forgot-password.html",
+  "css/tokens.css",
+  "css/base.css",
   "css/style.css",
   "css/dashboard.css",
   "assets/folio.svg",
+  "assets/dashboard-preview-v2.1.png",
   "assets/og-image.png",
   "js/access.js",
   "js/auth-errors.js",
@@ -71,7 +74,8 @@ function verify(dir) {
 }
 verify("");
 for (const file of files) {
-  let data = readFileSync(file, "utf8");
+  const binary = file.endsWith(".png");
+  let data = readFileSync(file, binary ? undefined : "utf8");
   if (file === "js/firebase-config.js") {
     if (!data.includes("YOUR_PROJECT_ID"))
       throw Error("Keep source configuration sanitized.");
