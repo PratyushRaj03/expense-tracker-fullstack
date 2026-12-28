@@ -5,15 +5,17 @@ expenses, preserving their original currency, planning category budgets,
 reviewing recurring purchases and exporting monthly reports.
 
 - [Live application](https://expense-tracker-app-fb8cc.web.app/)
-- [Latest release](https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/tag/v2.0.1)
+- [Latest release](https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/tag/v2.1.0)
+- [v2.0.1 release](https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/tag/v2.0.1)
 - [v2.0.0 release](https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/tag/v2.0.0)
 - [Repository](https://github.com/PratyushRaj03/expense-tracker-fullstack)
 
 ## Current release
 
-The production application is v2.0.1. The v2.0.0 source archive remains
-published and unchanged. v2.0.1 contains the landing page Open Graph image fix
-found by final SEO QA.
+The production application is v2.1.0. The complete premium redesign includes
+a new semantic design system, responsive sidebar, mobile navigation,
+glass controls, redesigned account screens and a reorganized finance
+workspace. The v2.0.1 and v2.0.0 source archives remain published for history.
 
 ## Product highlights
 
@@ -25,7 +27,9 @@ found by final SEO QA.
 - Category budgets, recurring expense schedules and idempotent posting
 - Date ranges, text search, pagination, undo and date repair
 - Accessible native dialogs, keyboard focus return and chart text equivalents
-- Responsive editorial interface with light/dark themes
+- Premium responsive interface with light/dark themes
+- Collapsible desktop sidebar and mobile-first navigation
+- Glass controls, layered surfaces and restrained micro-interactions
 - Isolated Hosting build containing only the approved public files
 
 ## Technology
@@ -49,7 +53,11 @@ required.
 
 | Desktop dashboard | Mobile dashboard |
 | --- | --- |
-| ![Expense Tracker desktop dashboard](docs/screens/empty1360.png) | ![Expense Tracker mobile dashboard](docs/screens/empty360.png) |
+| ![Expense Tracker desktop dashboard](docs/screens/dashboard1360.png) | ![Expense Tracker mobile dashboard](docs/screens/dashboard360.png) |
+
+| Desktop dashboard, dark | Mobile dashboard, dark |
+| --- | --- |
+| ![Expense Tracker dark desktop dashboard](docs/screens/dashboard-dark1360.png) | ![Expense Tracker dark mobile dashboard](docs/screens/dashboard-dark360.png) |
 
 Screenshots were captured from the live v2 application with disposable
 accounts and no financial data.

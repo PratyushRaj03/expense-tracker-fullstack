@@ -1,5 +1,24 @@
 # Changelog
 
+## v2.1.0 — 2026-12-29
+
+- Completed the premium v2.1 UI/UX redesign without changing financial or
+  backend behavior.
+- Added a semantic light/dark design system, Manrope typography, glass
+  controls, layered surfaces and restrained motion.
+- Redesigned the landing page, account screens, dashboard, dialogs, loading,
+  error and 404 states.
+- Added a collapsible desktop sidebar and mobile-specific navigation.
+- Reorganized the dashboard around monthly overview, category distribution,
+  ledger, analysis, budgets and recurring expenses.
+- Added responsive bottom-sheet dialogs, touch-friendly controls and mobile
+  filters.
+- Added the missing Firebase reCAPTCHA image CSP permission.
+- Verified staging and production design parity, responsive layouts,
+  authentication, CRUD, budgets, recurring expenses, currency conversion,
+  CSV/PDF exports and accessibility.
+- Deployed the approved design to the existing production URL.
+
 ## v2.0.1 — 2026-12-28
 
 - Added the missing Open Graph image metadata to the public landing page.
