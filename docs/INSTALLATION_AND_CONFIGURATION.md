@@ -24,8 +24,8 @@ the approved Hosting files.
 
 ## Local development
 
-Serve `app/` through a local HTTP server because the application uses ES modules.
-The Firebase web configuration is deliberately sanitized in source.
+Serve only the generated `app/dist/` directory. The static preview uses a sanitized
+configuration. Use the emulators below for authenticated local testing.
 
 ```bash
 cd app
@@ -70,7 +70,7 @@ Set the external file path and the explicit Firebase project before deploying:
 
 ```bash
 export FIREBASE_WEB_CONFIG_FILE=/absolute/path/firebase-web-config.json
-firebase deploy --only hosting,firestore \
+firebase deploy --only hosting \
   --project expense-tracker-app-fb8cc \
   --account your-firebase-account@example.com
 ```
@@ -79,7 +79,7 @@ On Windows PowerShell:
 
 ```powershell
 $env:FIREBASE_WEB_CONFIG_FILE = 'C:\secure\firebase-web-config.json'
-firebase deploy --only hosting,firestore `
+firebase deploy --only hosting `
   --project expense-tracker-app-fb8cc `
   --account your-firebase-account@example.com
 ```

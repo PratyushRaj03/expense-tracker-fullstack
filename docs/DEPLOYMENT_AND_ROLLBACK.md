@@ -28,11 +28,14 @@ access or modify that database.
 
 ## Production deployment
 
+The approved v2.1 interface is already live. The following command is for a
+future authorized Hosting update. The UI release requires no rules change.
+
 Run from `app/`:
 
 ```bash
 export FIREBASE_WEB_CONFIG_FILE=/absolute/path/production-web-config.json
-firebase deploy --only hosting,firestore \
+firebase deploy --only hosting \
   --project expense-tracker-app-fb8cc \
   --account your-firebase-account@example.com
 ```

@@ -2,7 +2,16 @@
 
 Issue [#1](https://github.com/PratyushRaj03/expense-tracker-fullstack/issues/1) · [Merged PR #2](https://github.com/PratyushRaj03/expense-tracker-fullstack/pull/2) · [Setup and accounting](../app/README.md)
 
-## Source and findings
+## v2.1.0 release verification
+
+The approved redesign merged in #4, the reCAPTCHA image policy in #5, and the release documentation in #6. The application baseline is `de79be16e124baff5babf129d9842b76c1be521e`. Production Hosting version `73b4b068c49746e6` was retained.
+
+- All 18 non-configuration files in the Hosting build matched production, staging and source after text line-ending normalization. Each served configuration identified its own project. Production permits the reCAPTCHA image origin.
+- Read-only Chrome checks at 1360 × 900 and 360 × 800 covered landing, sign-in, signup, password recovery, 404 and guest dashboard redirects. No horizontal overflow or console errors were observed. Both landing views and four desktop account/error views matched the committed references. Separate mobile account/error references were unavailable.
+- Authenticated production CRUD, budget, recurrence, conversion, export and reset-request results come from the earlier [v2.1 smoke record](EXPENSE_TRACKER_V2_WORKFLOW.md). The closure pass did not sign in or change user data. Dashboard screenshots are staging references.
+- The release retains the v2 schema. No migration or deployment is required to publish these artifacts. Native iOS Safari, manual screen-reader checks and inbox delivery remain unverified.
+
+## Historical v2.0 source and findings
 
 The original checkout was clean on backup/full-history at c058b13. The public main and v1.0.0 tag pointed at c11c04b. Development started on the remote feature tip de8d11f in its own worktree. Downloaded the [release asset](https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/download/v1.0.0/expense-tracker-fullstack-source-v1.0.0.zip) and calculated SHA256 before extraction.
 
@@ -42,7 +51,7 @@ MarketFlow public Chrome inspection reached sign-in/create-account choices, pass
 - Headless Chrome with local Firebase Hosting, Auth and Firestore tested signup, reset for an unknown address, sign-out and login, create/edit/reload/delete/undo, account terms, budgets and threshold changes, recurring preview/post/retry/edit/stop, filters, pagination, dark mode and keyboard dialogs. Rates were fixed test inputs. The 404 request and unknown-account reset returned expected HTTP errors with usable UI.
 - The report fixture yielded USD 12.00 in dashboard, CSV and parsed PDF. A separate 55-row leap-day export yielded JPY 8,250 across four PDF pages. The test checks all 55 rows and last-page total. An earlier run forced screen media and printed the dashboard. Explicit print media and a normal-flow print table are now covered.
 - Axe found no violations on the tested public pages, empty and dark dashboard, expense dialogs and report after animations settled. Width checks at 360, 768 and 1360 px found no document overflow. This does not certify WCAG compliance. Browser tests grant the local origin loopback access. Production CSP remains in place.
-- [Desktop landing](screens/index1360.png) · [Mobile landing](screens/index360.png) · [Desktop first use](screens/empty1360.png) · [Mobile first use](screens/empty360.png). Captured with a disposable demo account and test quote. No real financial data.
+- [Desktop landing](screens/index1360.png) · [Mobile landing](screens/index360.png) · [Desktop first use](screens/dashboard1360.png) · [Mobile first use](screens/dashboard360.png). Captured with a disposable demo account and test quote. No real financial data.
 
 ## Staging and owner smoke checks
 

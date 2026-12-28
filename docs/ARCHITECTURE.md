@@ -61,7 +61,7 @@ dates are excluded and shown for manual repair.
 
 ## Hosting and build
 
-`app/build.js` creates `dist/` from an explicit allowlist of 16 files. It
+`app/build.js` creates `dist/` from an explicit allowlist of 19 files. It
 rejects unexpected files, symlinks and development paths. The deployment hook
 requires an external public Firebase web configuration and compares its project
 ID to `GCLOUD_PROJECT`.

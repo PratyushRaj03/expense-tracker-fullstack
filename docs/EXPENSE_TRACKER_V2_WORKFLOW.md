@@ -95,8 +95,7 @@ mailbox access.
 
 ## v2.1 premium redesign · 2026-12-28
 
-Status: **IMPLEMENTED · APPROVED · DEPLOYED TO PRODUCTION · RELEASE
-PENDING**.
+**v2.1.0 · Approved and deployed** · [GitHub release](https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/tag/v2.1.0)
 
 ### Implemented
 

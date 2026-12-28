@@ -1,4 +1,4 @@
-# Expense Tracker v2
+# Expense Tracker v2.1
 
 Expense Tracker is a privacy-focused personal finance application for recording
 expenses, preserving their original currency, planning category budgets,
@@ -11,6 +11,8 @@ reviewing recurring purchases and exporting monthly reports.
 - [Repository](https://github.com/PratyushRaj03/expense-tracker-fullstack)
 
 ## Current release
+
+[Download the sanitized v2.1.0 source](https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/download/v2.1.0/expense-tracker-fullstack-v2.1.0.zip) · [SHA-256](https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/download/v2.1.0/expense-tracker-fullstack-v2.1.0.zip.sha256)
 
 The production application is v2.1.0. The complete premium redesign includes
 a new semantic design system, responsive sidebar, mobile navigation,
@@ -59,8 +61,8 @@ required.
 | --- | --- |
 | ![Expense Tracker dark desktop dashboard](docs/screens/dashboard-dark1360.png) | ![Expense Tracker dark mobile dashboard](docs/screens/dashboard-dark360.png) |
 
-Screenshots were captured from the live v2 application with disposable
-accounts and no financial data.
+The screenshots show the approved staging design with an empty ledger. The
+production landing page matched both reference sizes during release verification.
 
 ## Documentation
 
@@ -71,7 +73,7 @@ accounts and no financial data.
 - [Verification evidence](docs/V2_VERIFICATION.md)
 - [Application setup and accounting](app/README.md)
 - [Changelog](CHANGELOG.md)
-- [Release checksums](CHECKSUMS.md)
+- [Release checksums](https://github.com/PratyushRaj03/expense-tracker-fullstack/blob/v2.1.0/CHECKSUMS.md)
 
 ## Local development
 

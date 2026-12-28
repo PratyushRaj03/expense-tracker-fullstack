@@ -17,7 +17,8 @@
 - Verified staging and production design parity, responsive layouts,
   authentication, CRUD, budgets, recurring expenses, currency conversion,
   CSV/PDF exports and accessibility.
-- Deployed the approved design to the existing production URL.
+- Retained the existing Hosting URL and v2 data model. No migration is needed.
+- See [release verification](docs/V2_VERIFICATION.md) for the read-only closure checks and limitations.
 
 ## v2.0.1 — 2026-12-28
 
