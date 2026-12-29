@@ -18,7 +18,7 @@
   authentication, CRUD, budgets, recurring expenses, currency conversion,
   CSV/PDF exports and accessibility.
 - Retained the existing Hosting URL and v2 data model. No migration is needed.
-- See [release verification](docs/V2_VERIFICATION.md) for the read-only closure checks and limitations.
+- The v2.1.0 source archive retains the release verification notes and stated limitations.
 
 ## v2.0.1 — 2026-12-28
 

@@ -1,0 +1,23 @@
+Expense Tracker v2.1.0 sanitized source archive
+File: expense-tracker-fullstack-v2.1.0.zip
+Size: 1,552,956 bytes
+SHA-256: 52f35aaea19070259c3d0111f028e5480bc294d1d0709e68983796ca0ac7cf6a
+Download: https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/download/v2.1.0/expense-tracker-fullstack-v2.1.0.zip
+
+Expense Tracker v2.0.1 sanitized source archive
+File: expense-tracker-fullstack-v2.0.1.zip
+Size: 155,538 bytes
+SHA-256: e3fae8bd13dbc5626084cac6c9cb8d92d8cef2e144b0bb752732194346c91c0d
+Download: https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/download/v2.0.1/expense-tracker-fullstack-v2.0.1.zip
+
+Expense Tracker v2.0.0 sanitized source archive
+File: expense-tracker-fullstack-v2.0.0.zip
+Size: 65,150 bytes
+SHA-256: 2f7370552ab4d2abc3636accaa5064096b00561ab694086eebc2e96c2b2d4f71
+Download: https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/download/v2.0.0/expense-tracker-fullstack-v2.0.0.zip
+
+Expense Tracker v1.0.0 sanitized source archive
+File: expense-tracker-fullstack-source-v1.0.0.zip
+Size: 72,665 bytes
+SHA-256: c5fe42956b4cce2a500da06e6cd82186ceb6921c8c7b4adb063438dbbcaf7e98
+Download: https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/download/v1.0.0/expense-tracker-fullstack-source-v1.0.0.zip

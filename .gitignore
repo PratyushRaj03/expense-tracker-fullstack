@@ -1,18 +1,17 @@
-# Environment & secrets
+# Local settings, dependencies and generated files
 .env
 .env.*
 !.env.example
-
-# Build & runtime artifacts
 node_modules/
 dist/
+build/
 .firebase/
 .vercel/
+coverage/
 *.log
+*.db
+*.sqlite
+*.sqlite3
 *.zip
-
-# Firebase exports and local configuration
-*auth*.json
-*service-account*.json
-*credentials*.json
-*web-config*.json
+.DS_Store
+Thumbs.db

@@ -1,126 +1,121 @@
-# Expense Tracker v2.1
+<p align="center">
+  <img src="./assets/logo.svg" alt="Expense Tracker logo" width="88" height="88" />
+</p>
 
-Expense Tracker is a privacy-focused personal finance application for recording
-expenses, preserving their original currency, planning category budgets,
-reviewing recurring purchases and exporting monthly reports.
+<h1 align="center">Expense Tracker</h1>
 
-- [Live application](https://expense-tracker-app-fb8cc.web.app/)
-- [Latest release](https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/tag/v2.1.0)
-- [v2.0.1 release](https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/tag/v2.0.1)
-- [v2.0.0 release](https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/tag/v2.0.0)
-- [Repository](https://github.com/PratyushRaj03/expense-tracker-fullstack)
+<p align="center"><strong>Know where your money goes. Keep every amount and date clear.</strong></p>
 
-## Current release
+<p align="center">
+  <a href="https://expense-tracker-app-fb8cc.web.app/"><strong>Open the live app</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/tag/v2.1.0"><strong>Latest release: v2.1.0</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/download/v2.1.0/expense-tracker-fullstack-v2.1.0.zip"><strong>Download source ZIP</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#screenshots"><strong>Screenshots</strong></a>
+  &nbsp;·&nbsp;
+  <a href="./CHECKSUMS.txt"><strong>SHA-256 checksums</strong></a>
+</p>
 
-[Download the sanitized v2.1.0 source](https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/download/v2.1.0/expense-tracker-fullstack-v2.1.0.zip) · [SHA-256](https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/download/v2.1.0/expense-tracker-fullstack-v2.1.0.zip.sha256)
-
-The production application is v2.1.0. The complete premium redesign includes
-a new semantic design system, responsive sidebar, mobile navigation,
-glass controls, redesigned account screens and a reorganized finance
-workspace. The v2.0.1 and v2.0.0 source archives remain published for history.
-
-## Product highlights
-
-- Separate public landing, sign-in, registration, reset and dashboard routes
-- Owner-isolated Firebase Authentication and Cloud Firestore data
-- Strict civil-date handling and integer minor-unit money calculations
-- Original-currency preservation, recorded exchange basis and explicit corrections
-- Shared ledger, dashboard, CSV and printable PDF calculations
-- Category budgets, recurring expense schedules and idempotent posting
-- Date ranges, text search, pagination, undo and date repair
-- Accessible native dialogs, keyboard focus return and chart text equivalents
-- Premium responsive interface with light/dark themes
-- Collapsible desktop sidebar and mobile-first navigation
-- Glass controls, layered surfaces and restrained micro-interactions
-- Isolated Hosting build containing only the approved public files
-
-## Technology
-
-- HTML5, CSS3 and vanilla JavaScript ES modules
-- Firebase Authentication and Cloud Firestore
-- Firebase Hosting with strict CSP, HSTS and anti-cache headers
-- `open.er-api.com` for live exchange quotes with USD-only fallback
-- Node.js tests for finance, security utilities and Firestore rules
-- Playwright Core with Chrome, Firefox and WebKit for browser verification
-- Axe for automated accessibility checks
-
-No frontend framework, database server, bank integration or paid service is
-required.
+<p align="center">A responsive personal finance application for recording expenses, planning category budgets, reviewing recurring costs and exporting monthly reports.</p>
 
 ## Screenshots
 
-| Desktop landing | Mobile landing |
-| --- | --- |
-| ![Expense Tracker desktop landing](docs/screens/index1360.png) | ![Expense Tracker mobile landing](docs/screens/index360.png) |
+These genuine release captures show the original interface with an empty ledger and no personal transaction data.
 
-| Desktop dashboard | Mobile dashboard |
-| --- | --- |
-| ![Expense Tracker desktop dashboard](docs/screens/dashboard1360.png) | ![Expense Tracker mobile dashboard](docs/screens/dashboard360.png) |
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="./screenshots/desktop-landing.png"><img src="./screenshots/desktop-landing.png" alt="Expense Tracker desktop landing page" width="100%" /></a>
+      <p><strong>Desktop landing page</strong><br/><sub>Public overview and entry points to the finance workspace.</sub></p>
+    </td>
+    <td width="50%" align="center">
+      <a href="./screenshots/mobile-landing.png"><img src="./screenshots/mobile-landing.png" alt="Expense Tracker mobile landing page" width="100%" /></a>
+      <p><strong>Mobile landing page</strong><br/><sub>Responsive landing experience on a narrow screen.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="./screenshots/desktop-dashboard.png"><img src="./screenshots/desktop-dashboard.png" alt="Expense Tracker desktop dashboard in light theme" width="100%" /></a>
+      <p><strong>Desktop dashboard · light theme</strong><br/><sub>Overview, category distribution and an empty ledger.</sub></p>
+    </td>
+    <td width="50%" align="center">
+      <a href="./screenshots/mobile-dashboard.png"><img src="./screenshots/mobile-dashboard.png" alt="Expense Tracker mobile dashboard in light theme" width="100%" /></a>
+      <p><strong>Mobile dashboard · light theme</strong><br/><sub>Ledger controls and dashboard sections adapted for touch.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="./screenshots/desktop-dashboard-dark.png"><img src="./screenshots/desktop-dashboard-dark.png" alt="Expense Tracker desktop dashboard in dark theme" width="100%" /></a>
+      <p><strong>Desktop dashboard · dark theme</strong><br/><sub>The same finance workspace in the dark colour scheme.</sub></p>
+    </td>
+    <td width="50%" align="center">
+      <a href="./screenshots/mobile-dashboard-dark.png"><img src="./screenshots/mobile-dashboard-dark.png" alt="Expense Tracker mobile dashboard in dark theme" width="100%" /></a>
+      <p><strong>Mobile dashboard · dark theme</strong><br/><sub>Dark theme and mobile navigation at a narrow width.</sub></p>
+    </td>
+  </tr>
+</table>
 
-| Desktop dashboard, dark | Mobile dashboard, dark |
-| --- | --- |
-| ![Expense Tracker dark desktop dashboard](docs/screens/dashboard-dark1360.png) | ![Expense Tracker dark mobile dashboard](docs/screens/dashboard-dark360.png) |
+## About the project
 
-The screenshots show the approved staging design with an empty ledger. The
-production landing page matched both reference sizes during release verification.
+Expense Tracker helps people keep a personal record of spending and budgets. It uses Firebase Authentication and Cloud Firestore for signed-in accounts and per-user records. The application includes a premium responsive interface with glass-style controls, light and dark themes and restrained animations.
 
-## Documentation
+## Core features
 
-- [Installation and Firebase configuration](docs/INSTALLATION_AND_CONFIGURATION.md)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Deployment and rollback](docs/DEPLOYMENT_AND_ROLLBACK.md)
-- [Workflow and closure status](docs/EXPENSE_TRACKER_V2_WORKFLOW.md)
-- [Verification evidence](docs/V2_VERIFICATION.md)
-- [Application setup and accounting](app/README.md)
-- [Changelog](CHANGELOG.md)
-- [Release checksums](https://github.com/PratyushRaj03/expense-tracker-fullstack/blob/v2.1.0/CHECKSUMS.md)
+- Expense entry, search, date filters, pagination, undo and date repair.
+- Category budgets and recurring expense schedules.
+- Multi-currency amounts that retain their original currency and recorded exchange basis.
+- Shared calculation paths for the ledger, dashboard, CSV export and printable PDF reports.
+- Responsive account pages and dashboard for desktop and mobile layouts.
+- Integer minor-unit money calculations and explicit civil-date handling.
+- Firebase Authentication with owner-scoped Firestore rules and schema checks.
+- Input escaping, CSV formula-injection handling, Content Security Policy and other browser security headers.
 
-## Local development
+## Security and limitations
 
-Run commands from `app/`:
+- Expense Tracker is a recordkeeping tool, not financial advice. It does not connect to banks.
+- User records are stored in Firebase Cloud Firestore under authenticated, owner-scoped rules.
+- Firebase browser configuration is public by design; access controls rely on Authentication and Firestore rules. Administrative credentials are not included in the source archive.
+- Currency quotes are obtained from a third-party exchange-rate service when available; the application has a USD-only fallback.
+- The default GitHub branch is now a showcase. Existing commits, release tags and release assets are retained unchanged.
 
-```bash
-npm ci
-npm test
-npm run build
-npm run test:emulators
-```
+## Technology
 
-The emulator command uses a disposable demo project and loopback ports. See
-[installation and configuration](docs/INSTALLATION_AND_CONFIGURATION.md) for
-Node, Java, Firebase CLI and external web configuration requirements.
+- HTML, CSS and JavaScript ES modules
+- Firebase Authentication, Cloud Firestore and Firebase Hosting
+- Node.js tests for finance calculations and security utilities
+- Firebase Emulator Suite tests for rules and deployment checks
+- Playwright Core and Axe for browser and accessibility verification
+- ExchangeRate-API for exchange quotes
 
-## Security and privacy
+## Download the source
 
-- Firestore rules enforce owner-only access and strict schema validation.
-- Client data is escaped and CSV formula injection is mitigated.
-- Hosting uses CSP, HSTS, frame denial, referrer policy and permissions policy.
-- Firebase web configuration is public by design and is injected from an
-  external file only during deployment; no service account or admin key is
-  stored in the repository.
-- Live user records are never cleared or bulk-migrated by the application.
-- The repository and v2 release assets contain no authentication export,
-  service account key or private user data.
+The current stable release is **v2.1.0**. Its sanitized source ZIP is **1,552,956 bytes**.
 
-## Known limitations
+- [Download Expense Tracker v2.1.0](https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/download/v2.1.0/expense-tracker-fullstack-v2.1.0.zip)
+- [Open the v2.1.0 release](https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/tag/v2.1.0)
+- [View the complete archive and SHA-256 manifest](./CHECKSUMS.txt)
 
-- Native iOS Safari was not available in the Windows validation environment.
-- Manual screen-reader validation was not available; automated Axe checks
-  passed.
-- Actual password reset email receipt could not be verified without mailbox
-  access. The reset request and generic UI were verified in staging.
-- Production volume benchmarks are not available.
-- The app does not connect to bank accounts or execute financial transactions.
+Verify the archive on Windows:
 
-See [verification evidence](docs/V2_VERIFICATION.md) for passed checks and
-honest limitations.
+<pre><code>Get-FileHash .\expense-tracker-fullstack-v2.1.0.zip -Algorithm SHA256</code></pre>
 
-## Historical v1
+Or on macOS and Linux:
 
-The v1.0.0 source archive and release remain available for history:
+<pre><code>shasum -a 256 expense-tracker-fullstack-v2.1.0.zip</code></pre>
 
-- [v1.0.0 release](https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/tag/v1.0.0)
-- [v1.0.0 source archive](https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/download/v1.0.0/expense-tracker-fullstack-source-v1.0.0.zip)
+The v2.1.0 archive includes the application, local setup notes and test source. Its deployment build uses an external Firebase web configuration. The private development repository preserves the maintained source history and development branches.
 
-The current v2 application and documentation supersede the v1 showcase
-description. Historical v1 details are retained in the changelog and checksums.
+## Release history
+
+- [v2.1.0 · Stable](https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/tag/v2.1.0)
+- [v2.0.1](https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/tag/v2.0.1)
+- [v2.0.0](https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/tag/v2.0.0)
+- [v1.0.0](https://github.com/PratyushRaj03/expense-tracker-fullstack/releases/tag/v1.0.0)
+
+All previously published release archives and tags remain available.
+
+## Attribution
+
+Expense Tracker is created and maintained by Pratyush Raj Srivastava. The source archive and history retain the project’s existing attribution.
